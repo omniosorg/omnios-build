@@ -1,0 +1,18 @@
+diff -wpruN --no-dereference '--exclude=*.orig' a~/pcre2-config.in a/pcre2-config.in
+--- a~/pcre2-config.in	1970-01-01 00:00:00
++++ a/pcre2-config.in	1970-01-01 00:00:00
+@@ -37,6 +37,14 @@ case `uname -s` in
+   ;;
+ esac
+ 
++# The runtime linker searches the default system directories already, and
++# an explicit -R for them would come ahead of the compiler runtime path.
++case "@libdir@" in
++  /usr/lib|/usr/lib/64|/usr/lib/amd64)
++  libR=
++  ;;
++esac
++
+ libS=
+ case "@libdir@" in
+   # system locations on Linux, no -L needed
