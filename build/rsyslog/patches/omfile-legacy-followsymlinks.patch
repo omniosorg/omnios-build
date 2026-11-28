@@ -1,0 +1,27 @@
+Legacy selector actions bypass setInstParamDefaults() and left
+followSymlinks zero-initialised, so O_NOFOLLOW was always applied and
+writes to a symlinked target (/dev/sysmsg, /dev/null in the global zone)
+failed with ELOOP. From upstream https://github.com/rsyslog/rsyslog/pull/7897
+
+diff -wpruN --no-dereference '--exclude=*.orig' a~/tools/omfile.c a/tools/omfile.c
+--- a~/tools/omfile.c	1970-01-01 00:00:00
++++ a/tools/omfile.c	1970-01-01 00:00:00
+@@ -2100,6 +2100,18 @@ BEGINparseSelectorAct
+     if (loadModConf != NULL) {
+         pData->bPermitDynaFilePathEscape = loadModConf->bPermitDynaFilePathEscape;
+         pData->bRestrictDynaFileTplType = loadModConf->bRestrictDynaFileTplType;
++        pData->bFollowSymlinks = loadModConf->bFollowSymlinks;
++        pData->bFollowSymlinksExplicit = loadModConf->bFollowSymlinksExplicit;
++    } else {
++        pData->bFollowSymlinks = -1;
++        pData->bFollowSymlinksExplicit = 0;
++    }
++    /* Legacy selector actions bypass setInstParamDefaults(), so apply the
++     * compatibility-controlled symlink policy here as well. Otherwise the
++     * zero-initialized instance would silently reject final-component
++     * symlinks (e.g. /dev/null on Solaris) even in the default mode. */
++    if (pData->bFollowSymlinks == -1) {
++        pData->bFollowSymlinks = getCompatDefaultFollowSymlinks(loadConf);
+     }
+ 
+     if (*p == '-') {

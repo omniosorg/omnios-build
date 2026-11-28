@@ -10,7 +10,7 @@
 | compress/unzip			| 6.0			| https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/ https://www.cvedetails.com/vulnerability-list/vendor_id-816/product_id-1395/Info-zip-Unzip.html
 | compress/xz				| 5.8.4			| https://tukaani.org/xz/
 | compress/zip				| 3.0			| https://sourceforge.net/projects/infozip/files/Zip%203.x%20%28latest%29/ http://www.info-zip.org/Zip.html
-| compress/zstd				| 1.5.7			| https://github.com/facebook/zstd/releases
+| compress/zstd				| 1.6.0			| https://github.com/facebook/zstd/releases
 | data/iso-codes			| 4.20.1		| https://salsa.debian.org/api/v4/projects/iso-codes-team%2Fiso-codes/repository/tags https://salsa.debian.org/iso-codes-team/iso-codes/tags
 | database/sqlite-3			| 3540100		| https://www.sqlite.org/download.html
 | developer/build/autoconf		| 2.73			| https://ftp.gnu.org/gnu/autoconf/
@@ -36,11 +36,11 @@
 | file/gnu-coreutils			| 9.12			| https://ftp.gnu.org/gnu/coreutils/
 | file/gnu-findutils			| 4.11.0		| https://ftp.gnu.org/pub/gnu/findutils/
 | library/c++/sigcpp			| 3.8.1			| https://github.com/libsigcplusplus/libsigcplusplus/releases https://github.com/libsigcplusplus/libsigcplusplus/blob/master/NEWS
-| library/expat				| 2.10.0		| https://github.com/libexpat/libexpat/releases
+| library/expat				| 2.11.0		| https://github.com/libexpat/libexpat/releases
 | library/estr				| 0.1.11		| https://github.com/rsyslog/libestr/tags | Currently used solely by rsyslog
 | library/fastjson			| 1.2609.0		| https://github.com/rsyslog/libfastjson/tags | Currently used solely by rsyslog
 | library/mpdecimal			| 4.0.1			| https://www.bytereef.org/mpdecimal/download.html
-| library/yaml				| 0.2.5			| https://github.com/yaml/libyaml/tags | Currently used solely by rsyslog
+| library/yaml				| 0.2.7			| https://github.com/yaml/libyaml/tags | Currently used solely by rsyslog
 | library/gmp				| 6.3.0			| https://gmplib.org/download/gmp/ https://gmplib.org/
 | library/mpc				| 1.4.1			| http://www.multiprecision.org/mpc/download.html
 | library/mpfr				| 4.2.2			| http://www.mpfr.org/mpfr-current/
@@ -48,7 +48,7 @@
 | library/libedit			| 20260512-3.1		| https://thrysoee.dk/editline/
 | library/libevent			| 2.1.13		| https://github.com/libevent/libevent/tags
 | library/libidn			| 1.44			| https://ftp.gnu.org/gnu/libidn/
-| library/libffi			| 3.8.1			| https://github.com/libffi/libffi/releases https://sourceware.org/libffi/
+| library/libffi			| 3.8.2			| https://github.com/libffi/libffi/releases https://sourceware.org/libffi/
 | library/libmagic			| 5.48			| https://github.com/file/file/tags
 | library/libpsl			| 0.23.3		| https://github.com/rockdaboot/libpsl/releases
 | library/libuv				| 1.53.0		| https://github.com/libuv/libuv/releases | Currently used solely by bind
@@ -98,7 +98,7 @@
 | system/library/dbus			| 1.16.4		| https://dbus.freedesktop.org/releases/dbus | Odd minor versions are dev/unstable
 | system/library/libdbus-glib		| 0.116			| https://dbus.freedesktop.org/releases/dbus-glib/
 | system/library/mozilla-nss		| 3.134			| https://ftp.mozilla.org/pub/security/nss/releases/ https://firefox-source-docs.mozilla.org/security/nss/releases/
-| system/library/pcap			| 1.11.0		| http://www.tcpdump.org/#latest-releases
+| system/library/pcap			| 1.11.1		| http://www.tcpdump.org/#latest-releases
 | system/management/cloud-init		| 26.2			| https://github.com/canonical/cloud-init/releases
 | system/management/ipmitool		| 1.8.19		| https://github.com/ipmitool/ipmitool/releases
 | system/management/snmp/net-snmp	| 5.9.5.2		| https://github.com/net-snmp/net-snmp/tags
@@ -109,7 +109,7 @@
 | system/test/epolltest			| 20240808		| https://github.com/omniosorg/epoll-test-suite/releases
 | system/test/fio			| 3.43			| https://github.com/axboe/fio/tags
 | system/watch				| 4.0.7			| https://gitlab.com/api/v4/projects/procps-ng%2Fprocps/releases https://gitlab.com/procps-ng/procps/-/releases
-| terminal/screen			| 5.0.2			| https://ftp.gnu.org/gnu/screen/
+| terminal/screen			| 5.0.3			| https://ftp.gnu.org/gnu/screen/
 | terminal/tmux				| 3.8			| https://github.com/tmux/tmux/releases http://tmux.github.io/
 | text/gawk				| 5.4.2			| https://ftp.gnu.org/gnu/gawk/
 | text/gnu-diffutils			| 3.12			| https://ftp.gnu.org/gnu/diffutils/
@@ -122,7 +122,7 @@
 | web/curl				| 8.23.0		| https://curl.haxx.se/download.html
 | web/wget				| 1.25.0		| https://ftp.gnu.org/gnu/wget/
 | web/wget2				| 2.3.0			| https://ftp.gnu.org/gnu/wget/
-| library/glib2				| 2.90.1		| https://download.gnome.org/sources/glib/cache.json https://download.gnome.org/sources/glib/ | Odd minor versions are dev/unstable
+| library/glib2				| 2.90.2		| https://download.gnome.org/sources/glib/cache.json https://download.gnome.org/sources/glib/ | Odd minor versions are dev/unstable
 | developer/gnu-binutils		| 2.47		| https://ftp.gnu.org/gnu/binutils
 | media/xorriso				| 1.5.8.pl02		| https://www.gnu.org/software/xorriso/
 | system/virtualization/open-vm-tools	| 13.1.0		| https://github.com/vmware/open-vm-tools/releases https://docs.vmware.com/en/VMware-Tools/
@@ -131,7 +131,7 @@
 | library/python-3/asn1crypto-315	| 1.5.1			| https://pypi.org/rss/project/asn1crypto/releases.xml
 | library/python-3/attrs-315		| 26.1.0		| https://pypi.org/rss/project/attrs/releases.xml
 | library/python-3/cffi-315		| 2.1.1			| https://pypi.org/rss/project/cffi/releases.xml
-| library/python-3/coverage-315		| 7.17.3		| https://pypi.org/rss/project/coverage/releases.xml
+| library/python-3/coverage-315		| 7.17.5		| https://pypi.org/rss/project/coverage/releases.xml
 | library/python-3/crossenv-315		| 1.6.2			| https://pypi.org/rss/project/crossenv/releases.xml
 | library/python-3/cryptography-315	| 50.0.2		| https://pypi.org/rss/project/cryptography/releases.xml
 | library/python-3/idna-315		| 3.20			| https://pypi.org/rss/project/idna/releases.xml
@@ -140,14 +140,14 @@
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml
 | library/python-3/maturin-315		| 1.16.0		| https://pypi.org/rss/project/maturin/releases.xml
 | library/python-3/meson-315		| 1.12.1		| https://github.com/mesonbuild/meson/releases https://mesonbuild.com/
-| library/python-3/packaging-315	| 26.3			| https://pypi.org/rss/project/packaging/releases.xml
+| library/python-3/packaging-315	| 26.4			| https://pypi.org/rss/project/packaging/releases.xml
 | library/python-3/pip-315		| 26.3			| https://pypi.org/rss/project/pip/releases.xml
 | library/python-3/pycodestyle-315	| 2.15.0		| https://pypi.org/rss/project/pycodestyle/releases.xml
 | library/python-3/pycparser-315	| 3.12			| https://pypi.org/rss/project/pycparser/releases.xml
 | library/python-3/pycurl-315		| 7.49.0		| https://pypi.org/rss/project/pycurl/releases.xml
 | library/python-3/pyopenssl-315	| 26.4.0		| https://pypi.org/rss/project/pyOpenSSL/releases.xml
 | library/python-3/pyrsistent-315	| 0.20.0		| https://pypi.org/rss/project/pyrsistent/releases.xml
-| library/python-3/pyyaml-315		| 6.0.3			| https://pypi.org/rss/project/PyYAML/releases.xml
+| library/python-3/pyyaml-315		| 6.0.4			| https://pypi.org/rss/project/PyYAML/releases.xml
 | library/python-3/rapidjson-315	| 1.26			| https://pypi.org/rss/project/python-rapidjson/releases.xml
 | library/python-3/referencing-315	| 0.37.0		| https://pypi.org/rss/project/referencing/releases.xml
 | library/python-3/rpds-py-315		| 2026.9.1		| https://pypi.org/rss/project/rpds-py/releases.xml
