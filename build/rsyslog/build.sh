@@ -18,6 +18,7 @@
 
 PROG=rsyslog
 VER=8.2608.0
+DASHREV=1
 PKG=system/rsyslog
 SUMMARY="rsyslog - the rocket-fast system for log processing."
 DESC="A high-performance, modular syslog implementation."
@@ -28,7 +29,7 @@ XFORM_ARGS+=" -DFJSON=$FJSONVER"
 ESTRVER=0.1.11
 XFORM_ARGS+=" -DESTR=$ESTRVER"
 
-YAMLVER=0.2.5
+YAMLVER=0.2.7
 XFORM_ARGS+=" -DYAML=$YAMLVER"
 
 set_arch 64
