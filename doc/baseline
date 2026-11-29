@@ -321,8 +321,8 @@ omnios library/python-3/jsonschema-specifications-315
 omnios library/python-3/maturin-313 o
 omnios library/python-3/maturin-315
 omnios library/python-3/meson-313 o
-omnios library/python-3/orjson-313 o
 omnios library/python-3/meson-315
+omnios library/python-3/orjson-313 o
 omnios library/python-3/packaging-313 o
 omnios library/python-3/packaging-315
 omnios library/python-3/pip-313 o
