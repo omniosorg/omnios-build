@@ -2732,6 +2732,7 @@ configure_arch() {
         CPPFLAGS="${CPPFLAGS[0]} ${CPPFLAGS[$arch]}" \
         LDFLAGS="${LDFLAGS[0]} ${LDFLAGS[$arch]}" \
         PKG_CONFIG_PATH="$PCPATH" \
+        LT_SYS_LIBRARY_PATH="/${LIBDIRS[$arch]}:/usr/${LIBDIRS[$arch]}" \
         CC="$CC" CXX="$CXX" \
         logcmd $CONFIGURE_CMD \
         ${CONFIGURE_OPTS[$arch]} ${CONFIGURE_OPTS[0]} \
