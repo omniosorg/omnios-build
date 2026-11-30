@@ -4,6 +4,117 @@
 
 # Release Notes for OmniOSce v11 r151058
 
+## r151058ae (2026-12-01)
+Weekly release for w/c 30th of November 2026.
+> This update requires a reboot
+
+### Security Fixes
+
+- The NFS server did not check the lengths of the fields within an NFSv3 file
+  handle against the size of the buffers that they are copied into. A remote,
+  unauthenticated attacker could use a crafted file handle to write chosen
+  data to a chosen kernel address
+  ([CVE-2026-113880](https://www.cve.org/CVERecord?id=CVE-2026-113880)). The
+  NFSv4 file handle decoder has been hardened in the same way - see
+  [illumos 18612](https://www.illumos.org/issues/18612).
+
+- Fixed several memory safety flaws in STREAMS processing which could be
+  combined by an unprivileged local user to read and modify kernel memory and
+  gain root privileges. The `timod` module did not validate option offsets in
+  `T_UNITDATA_REQ` messages, the `I_FDINSERT` ioctl accepted a negative
+  control buffer length, and `audit_sock()` could read beyond the end of a
+  message when auditing was enabled
+  ([CVE-2026-114586](https://www.cve.org/CVERecord?id=CVE-2026-114586)) - see
+  [illumos 18648](https://www.illumos.org/issues/18648) and
+  [illumos 18759](https://www.illumos.org/issues/18759).
+
+- A single self-encapsulated (IP-in-IP with identical inner and outer
+  addresses) TCP SYN sent to a listening port could cause the system to panic
+  or hang
+  ([CVE-2026-134177](https://www.cve.org/CVERecord?id=CVE-2026-134177)) - see
+  [illumos 18740](https://www.illumos.org/issues/18740).
+
+- ICMP error generation for fragmented IPv4 packets that encapsulate IPv4 or
+  IPv6 could read freed kernel memory
+  ([CVE-2026-115530](https://www.cve.org/CVERecord?id=CVE-2026-115530)) - see
+  [illumos 18604](https://www.illumos.org/issues/18604).
+
+- A truncated SCTP `INIT` chunk could cause four bytes of kernel memory to be
+  returned to a remote sender, or the system to panic
+  ([CVE-2026-115532](https://www.cve.org/CVERecord?id=CVE-2026-115532)) - see
+  [illumos 18606](https://www.illumos.org/issues/18606).
+
+- An out-of-bounds read in the handling of inbound ICMPv6 Packet Too Big
+  messages could disclose kernel memory to local users through the destination
+  cache
+  ([CVE-2026-115531](https://www.cve.org/CVERecord?id=CVE-2026-115531)) - see
+  [illumos 18605](https://www.illumos.org/issues/18605).
+
+- A race in the SMB client driver could result in a use after free of an open
+  file's control block
+  ([CVE-2026-16344](https://www.cve.org/CVERecord?id=CVE-2026-16344)) - see
+  [illumos 18019](https://www.illumos.org/issues/18019).
+
+- Fixed several vulnerabilities in bhyve and its in-kernel `viona` network
+  device which could be exploited by a privileged user in a guest. A guest
+  could panic the host through a short VLAN-tagged frame when firewall rules
+  apply to its datalink
+  ([CVE-2026-136233](https://www.cve.org/CVERecord?id=CVE-2026-136233)), have
+  host kernel memory used as virtqueue descriptor data
+  ([CVE-2026-136232](https://www.cve.org/CVERecord?id=CVE-2026-136232)), or
+  read and write memory of the `bhyve` process outside the guest
+  ([CVE-2026-136234](https://www.cve.org/CVERecord?id=CVE-2026-136234),
+  [CVE-2026-136235](https://www.cve.org/CVERecord?id=CVE-2026-136235),
+  [CVE-2026-136236](https://www.cve.org/CVERecord?id=CVE-2026-136236) and
+  [CVE-2026-136237](https://www.cve.org/CVERecord?id=CVE-2026-136237)) - see
+  [illumos 18622](https://www.illumos.org/issues/18622),
+  [illumos 18634](https://www.illumos.org/issues/18634),
+  [illumos 18636](https://www.illumos.org/issues/18636),
+  [illumos 18640](https://www.illumos.org/issues/18640),
+  [illumos 18641](https://www.illumos.org/issues/18641) and
+  [illumos 18644](https://www.illumos.org/issues/18644).
+
+- A privileged user in a non-global zone with access to the `viona` device,
+  such as a bhyve-branded zone, could attach a `viona` instance to a datalink
+  belonging to another zone and bypass network isolation between zones
+  ([CVE-2026-136238](https://www.cve.org/CVERecord?id=CVE-2026-136238)) - see
+  [illumos 18645](https://www.illumos.org/issues/18645).
+
+- [vim(1)](https://man.omnios.org/vim) has been updated to version 9.2.1373,
+  fixing
+  [multiple security issues](https://github.com/vim/vim/security/advisories).
+
+- `expat` has been updated to version 2.11.0, fixing
+  [three vulnerabilities](https://github.com/libexpat/libexpat/blob/R_2_11_0/expat/Changes).
+  These are an over-read in the decoder for unknown encodings
+  ([CVE-2026-124317](https://www.cve.org/CVERecord?id=CVE-2026-124317)),
+  symlink attacks against `xmlwf -d`
+  ([CVE-2026-128241](https://www.cve.org/CVERecord?id=CVE-2026-128241)), and
+  isolated UTF-16 surrogates being passed to application handlers
+  ([CVE-2026-134703](https://www.cve.org/CVERecord?id=CVE-2026-134703)).
+
+- `zstd` has been updated to version 1.6.0, fixing
+  [multiple memory safety issues](https://github.com/facebook/zstd/releases/tag/v1.6.0)
+  ([CVE-2026-124851](https://www.cve.org/CVERecord?id=CVE-2026-124851)).
+
+- `PyYAML` has been updated to version 6.0.4, fixing a denial of service
+  through exponential expansion of YAML merge keys.
+
+- `OpenSSL` 3.6.5 has been patched to fix
+  [multiple vulnerabilities](https://openssl-library.org/news/vulnerabilities/)
+  that were addressed upstream in OpenSSL 3.5.10.
+
+- The legacy OpenSSL 1.1.1 and 1.0.2 packages have been patched to fix
+  [CVE-2026-35189](https://www.cve.org/CVERecord?id=CVE-2026-35189),
+  [CVE-2026-107493](https://www.cve.org/CVERecord?id=CVE-2026-107493) and
+  [CVE-2026-107496](https://www.cve.org/CVERecord?id=CVE-2026-107496).
+  OpenSSL 1.1.1 has also been patched for
+  [CVE-2026-84786](https://www.cve.org/CVERecord?id=CVE-2026-84786).
+
+<br>
+
+---
+
 ## r151058ad (2026-11-23)
 Weekly release for w/c 23rd of November 2026.
 > This is a non-reboot update
@@ -16,7 +127,7 @@ Weekly release for w/c 23rd of November 2026.
   OpenJDK vulnerability advisory.
 
 - `git` has been updated to version 2.53.1, fixing
-  [multiple vulnerabilities](https://github.com/git/git/blob/v2.50.2/Documentation/RelNotes/2.50.2.adoc).
+  [multiple vulnerabilities](https://github.com/git/git/blob/v2.53.1/Documentation/RelNotes/2.53.1.adoc).
   A crafted repository could execute code during a recursive clone
   ([CVE-2026-111760](https://www.cve.org/CVERecord?id=CVE-2026-111760)),
   and a merge with many conflicts could corrupt the heap
