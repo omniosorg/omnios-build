@@ -19,7 +19,7 @@
 . common.sh
 
 PROG=openssl
-VER=4.1.0
+VER=4.1.1
 PKG=library/security/openssl-4
 SUMMARY="Cryptography and SSL/TLS Toolkit"
 DESC="A toolkit for Secure Sockets Layer and Transport Layer protocols "
@@ -121,7 +121,7 @@ download_source $PROG $PROG $VER
 patch_source
 prep_build
 build
-HARNESS_TIMER=0 PATH=$OOCEBIN:$PATH \
+HARNESS_TIMER=0 CC=$CC PATH=$OOCEBIN:$PATH \
     run_testsuite test "" testsuite-${VER%%.*}.log
 make_package
 clean_up
