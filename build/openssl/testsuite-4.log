@@ -23,6 +23,7 @@ Result: NOTESTS
 02-test_ordinals.t ....................... ok
 02-test_priority_queue.t ................. ok
 02-test_rbtree.t ......................... ok
+02-test_safe_math.t ...................... ok
 02-test_sparse_array.t ................... ok
 02-test_stack.t .......................... ok
 02-test_strtoul.t ........................ ok
@@ -359,6 +360,7 @@ Result: NOTESTS
 90-test_v3name.t ......................... ok
 91-test_pkey_check.t ..................... ok
 92-test_engine_stubs.t ................... ok
+94-test_cmake_config.t ................... ok
 95-test_external_cf_quiche.t ............. skipped: No external tests in this configuration
 95-test_external_ech_bssl.t .............. skipped: No external tests in this configuration
 95-test_external_ech_nss.t ............... skipped: No external tests in this configuration
@@ -404,5 +406,5 @@ Result: NOTESTS
 99-test_fuzz_x509.t ...................... ok
 99-test_fuzz_x509v3.t .................... ok
 All tests successful.
-Files=402, Tests=3629, 
+Files=404, Tests=3641, 
 Result: PASS

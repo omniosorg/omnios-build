@@ -14,7 +14,7 @@ patch the configuration script to stop linking against these two libraries.
 diff -wpruN --no-dereference '--exclude=*.orig' a~/Configurations/10-main.conf a/Configurations/10-main.conf
 --- a~/Configurations/10-main.conf	1970-01-01 00:00:00
 +++ a/Configurations/10-main.conf	1970-01-01 00:00:00
-@@ -150,7 +150,7 @@ my %targets = (
+@@ -152,7 +152,7 @@ my %targets = (
          inherit_from     => [ "BASE_unix" ],
          template         => 1,
          lib_cppflags     => "-DFILIO_H",
@@ -23,7 +23,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/Configurations/10-main.conf a
          dso_scheme       => "dlfcn",
          thread_scheme    => "pthreads",
      },
-@@ -167,6 +167,7 @@ my %targets = (
+@@ -169,6 +169,7 @@ my %targets = (
      "solaris-common-gcc" => {
          inherit_from     => [ "solaris-common" ],
          template         => 1,
