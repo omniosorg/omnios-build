@@ -26,7 +26,11 @@ DESC+="compression ratios."
 BMI_EXPECTED=1
 
 MAKE_INSTALL_TARGET="-C lib install"
+# As of zstd 1.6.0, upstream disables decoding of the pre-1.0 legacy formats
+# by default. Stable releases keep v0.5 to v0.7 support so that existing
+# files can still be decompressed.
 base_MAKE_ARGS="
+    ZSTD_LEGACY_SUPPORT=5
     PREFIX=$PREFIX
     MANDIR=$PREFIX/share/man
     INSTALL=$GNUBIN/install
