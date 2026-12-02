@@ -33,17 +33,6 @@ CONFIGURE_OPTS="
     --disable-static
 "
 
-# The libltdl library encodes a search path for library files that is correct
-# for 32-bit processes, but needs to be amended for 64-bit processes so that it
-# matches the system default.
-pre_configure() {
-    typeset arch=$1
-
-    CONFIGURE_OPTS[$arch]+="
-        LT_SYS_LIBRARY_PATH=/${LIBDIRS[$arch]}:/usr/${LIBDIRS[$arch]}
-    "
-}
-
 post_install() {
     [ $1 = i386 ] && return
 
