@@ -18,7 +18,7 @@
 
 PKG=library/perl-5/xml-parser
 PROG=XML-Parser
-VER=2.59
+VER=2.61
 SUMMARY="XML::Parser perl module"
 DESC="A perl module for parsing XML documents"
 
