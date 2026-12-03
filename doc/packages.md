@@ -153,7 +153,7 @@
 | library/python-3/rpds-py-315		| 2026.9.1		| https://pypi.org/rss/project/rpds-py/releases.xml
 | library/python-3/semantic-version-315	| 2.10.0		| https://pypi.org/rss/project/semantic-version/releases.xml
 | library/python-3/setuptools-315	| 84.2.1		| https://pypi.org/rss/project/setuptools/releases.xml
-| library/python-3/setuptools-rust-315	| 1.13.0		| https://pypi.org/rss/project/setuptools-rust/releases.xml
+| library/python-3/setuptools-rust-315	| 1.14.0		| https://pypi.org/rss/project/setuptools-rust/releases.xml
 | library/python-3/six-315		| 1.17.0		| https://pypi.org/rss/project/six/releases.xml
 | library/python-3/tomli-315		| 2.5.0			| https://pypi.org/rss/project/tomli/releases.xml
 | library/python-3/typing-extensions-315| 4.16.0		| https://pypi.org/rss/project/typing-extensions/releases.xml
