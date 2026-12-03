@@ -145,7 +145,7 @@
 | library/python-3/pycodestyle-315	| 2.15.0		| https://pypi.org/rss/project/pycodestyle/releases.xml
 | library/python-3/pycparser-315	| 3.12			| https://pypi.org/rss/project/pycparser/releases.xml
 | library/python-3/pycurl-315		| 7.49.0		| https://pypi.org/rss/project/pycurl/releases.xml
-| library/python-3/pyopenssl-315	| 26.4.0		| https://pypi.org/rss/project/pyOpenSSL/releases.xml
+| library/python-3/pyopenssl-315	| 26.5.1		| https://pypi.org/rss/project/pyOpenSSL/releases.xml
 | library/python-3/pyrsistent-315	| 0.20.0		| https://pypi.org/rss/project/pyrsistent/releases.xml
 | library/python-3/pyyaml-315		| 6.0.4			| https://pypi.org/rss/project/PyYAML/releases.xml
 | library/python-3/rapidjson-315	| 1.26			| https://pypi.org/rss/project/python-rapidjson/releases.xml

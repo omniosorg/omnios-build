@@ -18,9 +18,10 @@
 
 PKG=library/python-3/pyopenssl-315
 PROG=pyopenssl
-VER=26.4.0
+VER=26.5.1
 SUMMARY="pyOpenSSL - Python interface to the OpenSSL library"
-DESC="$SUMMARY"
+DESC="A thin Python wrapper around a subset of the OpenSSL library, "
+DESC+="providing SSL/TLS connection objects with a socket-like interface."
 
 . $SRCDIR/../common.sh
 
