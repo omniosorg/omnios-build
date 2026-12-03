@@ -1,0 +1,16 @@
+vmblockmounter is FreeBSD-only as of 13.1.10 (it refuses to compile
+elsewhere) but the top-level Makefile still builds it for every
+platform other than Linux.
+
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Makefile.am a/Makefile.am
+--- a~/Makefile.am	1970-01-01 00:00:00
++++ a/Makefile.am	1970-01-01 00:00:00
+@@ -55,7 +55,7 @@ if HAVE_FUSE
+    SUBDIRS += vmblock-fuse
+    SUBDIRS += vmhgfs-fuse
+ endif
+-if !LINUX
++if FREEBSD
+    SUBDIRS += vmblockmounter
+ endif
+ SUBDIRS += xferlogs

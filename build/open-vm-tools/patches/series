@@ -6,3 +6,4 @@ plugindir.patch
 unneededlibs.patch
 dlfcn.patch
 pam-illumos.patch
+vmblockmounter.patch
