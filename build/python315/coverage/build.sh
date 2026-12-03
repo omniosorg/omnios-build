@@ -18,7 +18,7 @@
 
 PKG=library/python-3/coverage-315
 PROG=coverage
-VER=7.17.5
+VER=7.18.0
 SUMMARY="Python coverage module"
 DESC="Code coverage testing for Python"
 
