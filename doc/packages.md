@@ -29,7 +29,7 @@
 | developer/parser/bison		| 3.8.2			| https://ftp.gnu.org/gnu/bison/
 | developer/pkg-config			| 0.29.2		| https://pkg-config.freedesktop.org/releases
 | developer/versioning/git		| 2.56.1		| https://www.kernel.org/pub/software/scm/git https://git-scm.com/
-| developer/versioning/mercurial	| 7.2.4			| https://www.mercurial-scm.org/release/?M=D https://www.mercurial-scm.org/wiki/WhatsNew
+| developer/versioning/mercurial	| 7.2.5			| https://www.mercurial-scm.org/release/?M=D https://www.mercurial-scm.org/wiki/WhatsNew
 | developer/versioning/sccs		| 5.09			| https://sourceforge.net/projects/sccs/files/
 | driver/tuntap				| 1.3.3			| https://github.com/kaizawa/tuntap/tags
 | editor/vim				| 9.2			| https://www.vim.org/download.php https://github.com/vim/vim
@@ -60,7 +60,7 @@
 | library/nghttp2			| 1.71.0		| https://github.com/nghttp2/nghttp2/releases
 | library/nspr				| 4.41			| http://archive.mozilla.org/pub/nspr/releases/ | https://ftp.mozilla.org/pub/security/nss/releases/
 | library/pcre2				| 10.49			| https://github.com/PhilipHazel/pcre2/releases
-| library/perl-5/xml-parser		| 2.59			| https://metacpan.org/pod/XML::Parser
+| library/perl-5/xml-parser		| 2.61			| https://metacpan.org/pod/XML::Parser
 | library/readline			| 8.3			| https://ftp.gnu.org/gnu/readline/
 | library/readline8-patchlvl		| 006			| https://ftp.gnu.org/gnu/readline/readline-8.3-patches/
 | library/security/openssl-4		| 4.1.1			| https://openssl-library.org/source/
@@ -125,17 +125,17 @@
 | library/glib2				| 2.90.2		| https://download.gnome.org/sources/glib/cache.json https://download.gnome.org/sources/glib/ | Odd minor versions are dev/unstable
 | developer/gnu-binutils		| 2.47		| https://ftp.gnu.org/gnu/binutils
 | media/xorriso				| 1.5.8.pl02		| https://www.gnu.org/software/xorriso/
-| system/virtualization/open-vm-tools	| 13.1.0		| https://github.com/vmware/open-vm-tools/releases https://docs.vmware.com/en/VMware-Tools/
+| system/virtualization/open-vm-tools	| 13.1.10		| https://github.com/vmware/open-vm-tools/releases https://docs.vmware.com/en/VMware-Tools/
 | developer/swig			| 4.5.1			| http://www.swig.org/download.html
 | library/security/trousers		| 0.3.15		| https://sourceforge.net/projects/trousers/files/trousers
 | library/python-3/asn1crypto-315	| 1.5.1			| https://pypi.org/rss/project/asn1crypto/releases.xml
 | library/python-3/attrs-315		| 26.1.0		| https://pypi.org/rss/project/attrs/releases.xml
 | library/python-3/cffi-315		| 2.1.1			| https://pypi.org/rss/project/cffi/releases.xml
-| library/python-3/coverage-315		| 7.17.5		| https://pypi.org/rss/project/coverage/releases.xml
+| library/python-3/coverage-315		| 7.18.0		| https://pypi.org/rss/project/coverage/releases.xml
 | library/python-3/crossenv-315		| 1.6.2			| https://pypi.org/rss/project/crossenv/releases.xml
-| library/python-3/cryptography-315	| 50.0.2		| https://pypi.org/rss/project/cryptography/releases.xml
+| library/python-3/cryptography-315	| 51.0.0		| https://pypi.org/rss/project/cryptography/releases.xml
 | library/python-3/idna-315		| 3.20			| https://pypi.org/rss/project/idna/releases.xml
-| library/python-3/jsonrpclib-315	| 1.2.0			| https://github.com/tcalmant/jsonrpclib/releases
+| library/python-3/jsonrpclib-315	| 1.2.1			| https://github.com/tcalmant/jsonrpclib/releases
 | library/python-3/jsonschema-315	| 4.26.0		| https://pypi.org/rss/project/jsonschema/releases.xml
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml
 | library/python-3/maturin-315		| 1.16.0		| https://pypi.org/rss/project/maturin/releases.xml
@@ -145,7 +145,7 @@
 | library/python-3/pycodestyle-315	| 2.15.0		| https://pypi.org/rss/project/pycodestyle/releases.xml
 | library/python-3/pycparser-315	| 3.12			| https://pypi.org/rss/project/pycparser/releases.xml
 | library/python-3/pycurl-315		| 7.49.0		| https://pypi.org/rss/project/pycurl/releases.xml
-| library/python-3/pyopenssl-315	| 26.4.0		| https://pypi.org/rss/project/pyOpenSSL/releases.xml
+| library/python-3/pyopenssl-315	| 26.5.1		| https://pypi.org/rss/project/pyOpenSSL/releases.xml
 | library/python-3/pyrsistent-315	| 0.20.0		| https://pypi.org/rss/project/pyrsistent/releases.xml
 | library/python-3/pyyaml-315		| 6.0.4			| https://pypi.org/rss/project/PyYAML/releases.xml
 | library/python-3/rapidjson-315	| 1.26			| https://pypi.org/rss/project/python-rapidjson/releases.xml
@@ -153,7 +153,7 @@
 | library/python-3/rpds-py-315		| 2026.9.1		| https://pypi.org/rss/project/rpds-py/releases.xml
 | library/python-3/semantic-version-315	| 2.10.0		| https://pypi.org/rss/project/semantic-version/releases.xml
 | library/python-3/setuptools-315	| 84.2.1		| https://pypi.org/rss/project/setuptools/releases.xml
-| library/python-3/setuptools-rust-315	| 1.13.0		| https://pypi.org/rss/project/setuptools-rust/releases.xml
+| library/python-3/setuptools-rust-315	| 1.14.0		| https://pypi.org/rss/project/setuptools-rust/releases.xml
 | library/python-3/six-315		| 1.17.0		| https://pypi.org/rss/project/six/releases.xml
 | library/python-3/tomli-315		| 2.5.0			| https://pypi.org/rss/project/tomli/releases.xml
 | library/python-3/typing-extensions-315| 4.16.0		| https://pypi.org/rss/project/typing-extensions/releases.xml

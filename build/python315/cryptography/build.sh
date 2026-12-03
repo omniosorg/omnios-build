@@ -18,9 +18,11 @@
 
 PKG=library/python-3/cryptography-315
 PROG=cryptography
-VER=50.0.2
+VER=51.0.0
 SUMMARY="Cryptographic recipes and primitives"
-DESC="$SUMMARY"
+DESC="A Python package providing both high-level recipes and low-level "
+DESC+="interfaces to common cryptographic algorithms such as symmetric "
+DESC+="ciphers, message digests and key derivation functions."
 
 . $SRCDIR/../common.sh
 
