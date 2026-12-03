@@ -18,9 +18,11 @@
 
 PKG=library/python-3/jsonrpclib-315
 PROG=jsonrpclib
-VER=1.2.0
+VER=1.2.1
 SUMMARY="A Python JSON-RPC over HTTP that mirrors xmlrpclib syntax"
-DESC="$SUMMARY"
+DESC="A client and server implementation of the JSON-RPC 2.0 "
+DESC+="specification, backwards compatible with version 1.0, with an "
+DESC+="interface which mirrors that of the standard xmlrpc modules."
 
 . $SRCDIR/../common.sh
 
