@@ -1,7 +1,7 @@
-diff -ur a/Expat/Expat.pm b/Expat/Expat.pm
---- a/Expat/Expat.pm	2026-08-22 00:57:56
-+++ b/Expat/Expat.pm	2026-08-22 00:58:51
-@@ -13,15 +13,10 @@
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Expat/Expat.pm a/Expat/Expat.pm
+--- a~/Expat/Expat.pm	1970-01-01 00:00:00
++++ a/Expat/Expat.pm	1970-01-01 00:00:00
+@@ -11,15 +11,10 @@ our $VERSION = '2.61';
  our ( %Encoding_Table, @Encoding_Path );
  
  use File::Spec ();
@@ -16,11 +16,11 @@ diff -ur a/Expat/Expat.pm b/Expat/Expat.pm
 -    ( defined $_share_dir && -d $_share_dir ? ($_share_dir) : () ),
      grep( -d $_,
          map( File::Spec->catdir( $_, qw(XML Parser Encodings) ), @INC ) ),
-     File::Spec->curdir
-diff -ur a/Makefile.PL b/Makefile.PL
---- a/Makefile.PL	2026-08-22 00:57:56
-+++ b/Makefile.PL	2026-08-22 00:58:59
-@@ -4,8 +4,6 @@
+ );
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Makefile.PL a/Makefile.PL
+--- a~/Makefile.PL	1970-01-01 00:00:00
++++ a/Makefile.PL	1970-01-01 00:00:00
+@@ -4,8 +4,6 @@ use warnings;
  use ExtUtils::MakeMaker;
  use lib './inc';
  use Devel::CheckLib;
@@ -29,7 +29,7 @@ diff -ur a/Makefile.PL b/Makefile.PL
  
  use Config;
  use File::Spec;
-@@ -154,12 +152,6 @@
+@@ -171,12 +169,6 @@ sub MY::test {
      $ret;
  }
  
@@ -42,7 +42,7 @@ diff -ur a/Makefile.PL b/Makefile.PL
  my $dist_version = MM->parse_version('Parser.pm');
  
  WriteMakefile1(
-@@ -224,10 +216,6 @@
+@@ -241,10 +233,6 @@ WriteMakefile1(
      VERSION_FROM => 'Parser.pm',
      CONFIGURE_REQUIRES => {
          'ExtUtils::MakeMaker'     => 0,
