@@ -22,11 +22,11 @@
 21/28 dbus - dbus:test-dbus-daemon-fork.sh          OK               
 22/28 runs-dbus-daemon - dbus:sd-activation         OK                  8 subtests passed
 23/28 runs-dbus-daemon - dbus:monitor               OK                  19 subtests passed
-24/28 dbus - dbus:relay                             OK                  6 subtests passed
+24/28 dbus - dbus:relay                             OK                  8 subtests passed
 25/28 dbus - dbus:hash                              OK                  1 subtests passed
 26/28 dbus - dbus:loopback                          OK                  15 subtests passed
 27/28 slow - dbus:refs                              OK                  4 subtests passed
-28/28 runs-dbus-daemon+slow - dbus:dbus-daemon      OK                  34 subtests passed
+28/28 runs-dbus-daemon+slow - dbus:dbus-daemon      OK                  35 subtests passed
 
 Ok:                26
 Fail:              0
