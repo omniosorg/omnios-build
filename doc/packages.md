@@ -134,7 +134,7 @@
 | library/python-3/coverage-315		| 7.18.0		| https://pypi.org/rss/project/coverage/releases.xml
 | library/python-3/crossenv-315		| 1.6.2			| https://pypi.org/rss/project/crossenv/releases.xml
 | library/python-3/cryptography-315	| 51.0.0		| https://pypi.org/rss/project/cryptography/releases.xml
-| library/python-3/idna-315		| 3.20			| https://pypi.org/rss/project/idna/releases.xml
+| library/python-3/idna-315		| 3.21			| https://pypi.org/rss/project/idna/releases.xml
 | library/python-3/jsonrpclib-315	| 1.2.1			| https://github.com/tcalmant/jsonrpclib/releases
 | library/python-3/jsonschema-315	| 4.26.0		| https://pypi.org/rss/project/jsonschema/releases.xml
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml
