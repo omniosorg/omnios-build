@@ -10,7 +10,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/configure a/configure
  fi
  
  cat > local.exp <<EOF
-@@ -21324,7 +21324,7 @@ else case e in #(
+@@ -21330,7 +21330,7 @@ else case e in #(
    e)
    	libffi_cv_ro_eh_frame=yes
    	echo 'extern void foo (void); void bar (void) { foo (); foo (); }' > conftest.c

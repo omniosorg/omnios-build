@@ -18,7 +18,7 @@
 . ../../lib/build.sh
 
 PROG=libffi
-VER=3.8.2
+VER=3.8.3
 PKG=library/libffi
 SUMMARY="A Portable Foreign Function Interface Library"
 DESC="$PROG - $SUMMARY"
