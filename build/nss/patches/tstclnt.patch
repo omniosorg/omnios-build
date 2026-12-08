@@ -11,4 +11,4 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/nss.gyp a/nss.gyp
 +            'cmd/tstclnt/tstclnt.gyp:tstclnt',
            ],
            'conditions': [
-             [ 'comm_client==1', {
+             # Diagnostic shim for the ASan test suites only. Not built for fuzz
