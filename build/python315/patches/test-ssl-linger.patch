@@ -1,0 +1,16 @@
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Lib/test/test_ssl.py a/Lib/test/test_ssl.py
+--- a~/Lib/test/test_ssl.py	1970-01-01 00:00:00
++++ a/Lib/test/test_ssl.py	1970-01-01 00:00:00
+@@ -5481,9 +5481,11 @@ class ThreadedTests(unittest.TestCase):
+         client2, server2 = connect()
+         with client, server, client2, server2:
+             server.sendall(b'part of a response')
+-            server.shutdown(socket.SHUT_WR)  # FIN, without close_notify
++            # illumos does not allow socket options to be set once the
++            # socket has been shut down for writing; set SO_LINGER first.
+             server.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
+                               struct.pack('ii', 1, 0))
++            server.shutdown(socket.SHUT_WR)  # FIN, without close_notify
+             server.close()  # RST
+ 
+             # How the truncation is reported depends on the platform and the

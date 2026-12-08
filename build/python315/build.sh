@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=Python
-VER=3.15.2
+VER=3.15.3
 PKG=runtime/python-315
 MVER=${VER%.*}
 SUMMARY="$PROG $MVER"
