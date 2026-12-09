@@ -4,6 +4,40 @@
 
 # Release Notes for OmniOSce v11 r151060
 
+## r151060f (2026-12-10)
+Weekly release for w/c 7th of December 2026.
+> This is a non-reboot update
+
+### Security Fixes
+
+- `mercurial` has been updated to version 7.2.6, a
+  [critical security release](https://mercurial-scm.org/security).
+
+- `dbus` has been updated to version 1.16.6, fixing
+  [vulnerabilities](https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS)
+  in the handling of replies to method calls.
+
+- `xz` has been updated to version 5.8.5, fixing
+  [several flaws](https://github.com/tukaani-project/xz/blob/v5.8.5/NEWS).
+
+- `libffi` has been updated to version 3.8.3, fixing
+  [multiple security issues](https://github.com/libffi/libffi/releases/tag/v3.8.3).
+
+- The `XML::Parser` perl module has been updated to version 2.61, fixing
+  [several flaws](https://github.com/cpan-authors/XML-Parser/blob/main/Changes)
+  in the handling of encoding maps.
+
+### Other Changes
+
+- `open-vm-tools` has been updated to version 13.1.10; see the
+  [upstream release notes](https://github.com/vmware/open-vm-tools/blob/stable-13.1.10/ReleaseNotes.md).
+  The vulnerabilities fixed in this release are in the VGAuth service, which
+  is not part of the OmniOS package.
+
+<br>
+
+---
+
 ## r151060e (2026-12-01)
 Weekly release for w/c 30th of November 2026.
 > This update requires a reboot
