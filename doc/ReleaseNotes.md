@@ -4,6 +4,23 @@
 
 # Release Notes for OmniOSce v11 r151054
 
+## r151054cf (2026-12-10)
+Weekly release for w/c 7th of December 2026.
+> This is a non-reboot update
+
+### Security Fixes
+
+- `dbus` has been updated to version 1.16.6, fixing
+  [vulnerabilities](https://gitlab.freedesktop.org/dbus/dbus/-/blob/dbus-1.16.6/NEWS)
+  in the handling of replies to method calls.
+
+- `xz` has been updated to version 5.8.5, fixing
+  [several flaws](https://github.com/tukaani-project/xz/blob/v5.8.5/NEWS).
+
+<br>
+
+---
+
 ## r151054ce (2026-12-01)
 Weekly release for w/c 30th of November 2026.
 > This update requires a reboot
