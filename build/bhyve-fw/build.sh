@@ -23,8 +23,8 @@ BUILD_DEPENDS_IPS="
 
 PROG=uefi-edk2
 PKG=system/bhyve/firmware
-VER=20260825
-DASHREV=1
+VER=20261130
+DASHREV=0
 SUMMARY="UEFI-EDK2(+CSM) firmware for bhyve"
 DESC="$SUMMARY"
 
@@ -48,7 +48,7 @@ trap "pkill -T0; exit" SIGINT
 
 # Build the UEFI firmware
 
-tag=il-edk2-stable202608-$DASHREV
+tag=il-edk2-stable${VER:0:6}-$DASHREV
 export FIRMWARE_VER=$tag
 # Unfortunately the SMBIOS spec requires us to use mm/dd/yy[yy]
 export FIRMWARE_DATE=${VER:4:2}/${VER:6:2}/${VER:0:4}
