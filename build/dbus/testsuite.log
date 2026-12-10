@@ -1,3 +1,4 @@
+[1/1] Generating test/gen-xdgdir with a custom command
  1/28 dbus:dbus / atomic                            OK                  2 subtests passed
  2/28 dbus:dbus / strings                           OK                  1 subtests passed
  3/28 dbus:dbus / printf                            OK                  8 subtests passed
@@ -7,25 +8,25 @@
  7/28 dbus:dbus / fdpass                            OK                  15 subtests passed
  8/28 dbus:dbus / message                           OK                  13 subtests passed
  9/28 dbus:dbus / shell                             OK                  11 subtests passed
-10/28 dbus:dbus / loopback                          OK                  13 subtests passed
-11/28 dbus:dbus / misc-internals                    OK                  7 subtests passed
-12/28 dbus:runs-dbus-daemon / dbus-daemon-eavesdrop OK                  3 subtests passed
-13/28 dbus:dbus / marshal                           OK                  4 subtests passed
-14/28 dbus:dbus / server-oom                        OK                  5 subtests passed
-15/28 dbus:dbus / syntax                            OK                  8 subtests passed
-16/28 dbus:dbus / syslog                            OK                  1 subtests passed
-17/28 dbus:runs-dbus-daemon / uid-permissions       SKIP                0 subtests passed
-18/28 dbus:dbus / userdb                            OK                  1 subtests passed
-19/28 dbus:dbus / variant                           OK                  2 subtests passed
-20/28 dbus:dbus / sysdeps                           OK                  3 subtests passed
-21/28 dbus:runs-dbus-daemon+slow / header-fields    OK                  5 subtests passed
-22/28 dbus:dbus / hash                              OK                  1 subtests passed
-23/28 dbus:dbus / relay                             OK                  6 subtests passed
-24/28 dbus:dbus / test-dbus-daemon-fork.sh          OK               
-25/28 dbus:runs-dbus-daemon / sd-activation         OK                  8 subtests passed
-26/28 dbus:runs-dbus-daemon / monitor               OK                  18 subtests passed
+10/28 dbus:dbus / misc-internals                    OK                  7 subtests passed
+11/28 dbus:runs-dbus-daemon / dbus-daemon-eavesdrop OK                  3 subtests passed
+12/28 dbus:dbus / marshal                           OK                  4 subtests passed
+13/28 dbus:dbus / server-oom                        OK                  5 subtests passed
+14/28 dbus:dbus / syntax                            OK                  8 subtests passed
+15/28 dbus:dbus / syslog                            OK                  1 subtests passed
+16/28 dbus:runs-dbus-daemon / uid-permissions       SKIP                0 subtests passed
+17/28 dbus:dbus / userdb                            OK                  1 subtests passed
+18/28 dbus:dbus / variant                           OK                  2 subtests passed
+19/28 dbus:dbus / sysdeps                           OK                  5 subtests passed
+20/28 dbus:runs-dbus-daemon+slow / header-fields    OK                  5 subtests passed
+21/28 dbus:dbus / relay                             OK                  8 subtests passed
+22/28 dbus:dbus / test-dbus-daemon-fork.sh          OK               
+23/28 dbus:dbus / hash                              OK                  1 subtests passed
+24/28 dbus:runs-dbus-daemon / sd-activation         OK                  8 subtests passed
+25/28 dbus:runs-dbus-daemon / monitor               OK                  19 subtests passed
+26/28 dbus:dbus / loopback                          OK                  15 subtests passed
 27/28 dbus:slow / refs                              OK                  4 subtests passed
-28/28 dbus:runs-dbus-daemon+slow / dbus-daemon      OK                 34 subtests passed
+28/28 dbus:runs-dbus-daemon+slow / dbus-daemon      OK                  35 subtests passed
 
 Ok:                 26
 Expected Fail:      0
