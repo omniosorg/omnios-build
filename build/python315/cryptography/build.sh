@@ -18,7 +18,7 @@
 
 PKG=library/python-3/cryptography-315
 PROG=cryptography
-VER=51.0.0
+VER=51.0.1
 SUMMARY="Cryptographic recipes and primitives"
 DESC="A Python package providing both high-level recipes and low-level "
 DESC+="interfaces to common cryptographic algorithms such as symmetric "

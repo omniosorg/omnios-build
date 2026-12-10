@@ -34,7 +34,7 @@ SUMMARY="GNU Bash"
 DESC="GNU Bourne-Again shell (bash)"
 
 # bash-completion version
-BCVER=2.18.0
+BCVER=2.19.0
 # illumos-completion tag
 ICTAG=v2-20260823
 

@@ -1,7 +1,7 @@
 diff -wpruN --no-dereference '--exclude=*.orig' a~/src/aarch64/sysv.S a/src/aarch64/sysv.S
 --- a~/src/aarch64/sysv.S	1970-01-01 00:00:00
 +++ a/src/aarch64/sysv.S	1970-01-01 00:00:00
-@@ -724,6 +724,8 @@ CNAME(ffi_go_closure_SYSV):
+@@ -726,6 +726,8 @@ CNAME(ffi_go_closure_SYSV):
  # define FEATURE_1_AND_MARK(value) GNU_PROPERTY (value)
  #endif /* __ARM_BUILDATTR64_FV */
  

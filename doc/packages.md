@@ -8,11 +8,11 @@
 | compress/lz4				| 1.11.1		| https://github.com/lz4/lz4/releases
 | compress/lzip				| 1.26			| https://download.savannah.gnu.org/releases/lzip/
 | compress/unzip			| 6.0			| https://sourceforge.net/projects/infozip/files/UnZip%206.x%20%28latest%29/ https://www.cvedetails.com/vulnerability-list/vendor_id-816/product_id-1395/Info-zip-Unzip.html
-| compress/xz				| 5.8.4			| https://tukaani.org/xz/
+| compress/xz				| 5.8.5			| https://tukaani.org/xz/
 | compress/zip				| 3.0			| https://sourceforge.net/projects/infozip/files/Zip%203.x%20%28latest%29/ http://www.info-zip.org/Zip.html
 | compress/zstd				| 1.6.0			| https://github.com/facebook/zstd/releases
 | data/iso-codes			| 4.20.1		| https://salsa.debian.org/api/v4/projects/iso-codes-team%2Fiso-codes/repository/tags https://salsa.debian.org/iso-codes-team/iso-codes/tags
-| database/sqlite-3			| 3540100		| https://www.sqlite.org/download.html
+| database/sqlite-3			| 3550000		| https://www.sqlite.org/download.html
 | developer/build/autoconf		| 2.73			| https://ftp.gnu.org/gnu/autoconf/
 | developer/build/automake		| 1.20			| https://ftp.gnu.org/gnu/automake/
 | developer/build/gnu-make		| 4.4.1			| https://ftp.gnu.org/gnu/make/
@@ -29,7 +29,7 @@
 | developer/parser/bison		| 3.8.2			| https://ftp.gnu.org/gnu/bison/
 | developer/pkg-config			| 0.29.2		| https://pkg-config.freedesktop.org/releases
 | developer/versioning/git		| 2.56.1		| https://www.kernel.org/pub/software/scm/git https://git-scm.com/
-| developer/versioning/mercurial	| 7.2.5			| https://www.mercurial-scm.org/release/?M=D https://www.mercurial-scm.org/wiki/WhatsNew
+| developer/versioning/mercurial	| 7.2.6			| https://www.mercurial-scm.org/release/?M=D https://www.mercurial-scm.org/wiki/WhatsNew
 | developer/versioning/sccs		| 5.09			| https://sourceforge.net/projects/sccs/files/
 | driver/tuntap				| 1.3.3			| https://github.com/kaizawa/tuntap/tags
 | editor/vim				| 9.2			| https://www.vim.org/download.php https://github.com/vim/vim
@@ -48,7 +48,7 @@
 | library/libedit			| 20260512-3.1		| https://thrysoee.dk/editline/
 | library/libevent			| 2.1.13		| https://github.com/libevent/libevent/tags
 | library/libidn			| 1.44			| https://ftp.gnu.org/gnu/libidn/
-| library/libffi			| 3.8.2			| https://github.com/libffi/libffi/releases https://sourceware.org/libffi/
+| library/libffi			| 3.8.3			| https://github.com/libffi/libffi/releases https://sourceware.org/libffi/
 | library/libmagic			| 5.48			| https://github.com/file/file/tags
 | library/libpsl			| 0.23.3		| https://github.com/rockdaboot/libpsl/releases
 | library/libuv				| 1.53.0		| https://github.com/libuv/libuv/releases | Currently used solely by bind
@@ -82,22 +82,22 @@
 | runtime/java/openjdk8			| 1.8.514-01		| https://github.com/openjdk/jdk8u/tags
 | runtime/perl				| 5.44.0		| https://www.cpan.org/src/README.html
 | runtime/python-313			| 3.13.18		| https://www.python.org/downloads/source/
-| runtime/python-315			| 3.15.2		| https://www.python.org/downloads/source/
+| runtime/python-315			| 3.15.3		| https://www.python.org/downloads/source/
 | security/sudo				| 1.9.17p2		| https://www.sudo.ws/
 | service/network/chrony		| 4.9			| https://github.com/mlichvar/chrony/tags https://chrony-project.org/
 | service/network/ntpsec		| 1.2.6			| https://github.com/ntpsec/ntpsec/tags https://blog.ntpsec.org/
 | service/network/smtp/dma		| 0.14			| https://github.com/corecode/dma/tags
 | shell/bash				| 5.3			| https://ftp.gnu.org/gnu/bash/
 | shell/bash5-patchlvl			| 020			| https://ftp.gnu.org/gnu/bash/bash-5.3-patches
-| shell/bash5-completions		| 2.18.0		| https://github.com/scop/bash-completion/releases
+| shell/bash5-completions		| 2.19.0		| https://github.com/scop/bash-completion/releases
 | shell/pipe-viewer			| 1.12.7		| http://www.ivarch.com/programs/pv.shtml
 | shell/tcsh				| 6.24.16		| https://github.com/tcsh-org/tcsh/tags
 | shell/zsh				| 5.9.2			| https://sourceforge.net/projects/zsh/files/zsh
 | system/cpuid				| 1.8.3			| https://github.com/tycho/cpuid/tags
 | system/data/urxvt-terminfo		| 9.32			| http://dist.schmorp.de/rxvt-unicode/
-| system/library/dbus			| 1.16.4		| https://dbus.freedesktop.org/releases/dbus | Odd minor versions are dev/unstable
+| system/library/dbus			| 1.16.6		| https://dbus.freedesktop.org/releases/dbus | Odd minor versions are dev/unstable
 | system/library/libdbus-glib		| 0.116			| https://dbus.freedesktop.org/releases/dbus-glib/
-| system/library/mozilla-nss		| 3.134			| https://ftp.mozilla.org/pub/security/nss/releases/ https://firefox-source-docs.mozilla.org/security/nss/releases/
+| system/library/mozilla-nss		| 3.135			| https://ftp.mozilla.org/pub/security/nss/releases/ https://firefox-source-docs.mozilla.org/security/nss/releases/
 | system/library/pcap			| 1.11.1		| http://www.tcpdump.org/#latest-releases
 | system/management/cloud-init		| 26.2			| https://github.com/canonical/cloud-init/releases
 | system/management/ipmitool		| 1.8.19		| https://github.com/ipmitool/ipmitool/releases
@@ -133,8 +133,8 @@
 | library/python-3/cffi-315		| 2.1.1			| https://pypi.org/rss/project/cffi/releases.xml
 | library/python-3/coverage-315		| 7.18.0		| https://pypi.org/rss/project/coverage/releases.xml
 | library/python-3/crossenv-315		| 1.6.2			| https://pypi.org/rss/project/crossenv/releases.xml
-| library/python-3/cryptography-315	| 51.0.0		| https://pypi.org/rss/project/cryptography/releases.xml
-| library/python-3/idna-315		| 3.20			| https://pypi.org/rss/project/idna/releases.xml
+| library/python-3/cryptography-315	| 51.0.1		| https://pypi.org/rss/project/cryptography/releases.xml
+| library/python-3/idna-315		| 3.21			| https://pypi.org/rss/project/idna/releases.xml
 | library/python-3/jsonrpclib-315	| 1.2.1			| https://github.com/tcalmant/jsonrpclib/releases
 | library/python-3/jsonschema-315	| 4.26.0		| https://pypi.org/rss/project/jsonschema/releases.xml
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml

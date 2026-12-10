@@ -1,6 +1,174 @@
 This patch provides Python RBAC support.  It may be contributed upstream at
 some point, but the suitability (or lack thereof) has not yet been determined.
 
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Lib/test/test_privileges.py a/Lib/test/test_privileges.py
+--- a~/Lib/test/test_privileges.py	1970-01-01 00:00:00
++++ a/Lib/test/test_privileges.py	1970-01-01 00:00:00
+@@ -0,0 +1,112 @@
++"""Regression tests for the illumos privileges module."""
++
++import subprocess
++import sys
++import textwrap
++import unittest
++
++try:
++    import privileges
++except ImportError:
++    privileges = None
++
++
++@unittest.skipIf(privileges is None, "requires the illumos privileges module")
++class SetpprivTests(unittest.TestCase):
++    def test_multiple_privileges(self):
++        # Keep privilege changes confined to a child process.
++        result = subprocess.run(
++            [sys.executable, "-c", textwrap.dedent("""\
++                import privileges as p
++                import sys
++
++                names = ["proc_fork", "proc_exec"]
++                if not all(p.priv_ineffect(name) for name in names):
++                    sys.exit(77)
++                try:
++                    assert p.setppriv(p.PRIV_OFF, p.PRIV_EFFECTIVE, names)
++                    assert not any(p.priv_ineffect(name) for name in names)
++                    assert p.setppriv(p.PRIV_ON, p.PRIV_EFFECTIVE, names)
++                    assert all(p.priv_ineffect(name) for name in names)
++                finally:
++                    p.setppriv(p.PRIV_ON, p.PRIV_EFFECTIVE, names)
++                """)],
++            capture_output=True, text=True)
++        if result.returncode == 77:
++            self.skipTest("requires effective proc_fork and proc_exec privileges")
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++
++    def test_empty_list_clears_privilege_set(self):
++        # Clearing permitted privileges is irreversible in this process.
++        for which in ("PRIV_EFFECTIVE", "PRIV_PERMITTED"):
++            with self.subTest(which=which):
++                result = subprocess.run(
++                    [sys.executable, "-c", textwrap.dedent("""\
++                        import privileges as p
++                        import sys
++
++                        which = getattr(p, sys.argv[1])
++                        if p.getppriv(which) == ["none"]:
++                            sys.exit(77)
++                        assert p.setppriv(p.PRIV_SET, which, [])
++                        # libc represents an empty set as the token "none".
++                        assert p.getppriv(which) == ["none"]
++                        """), which], capture_output=True, text=True)
++                if result.returncode == 77:
++                    self.skipTest("requires an initially nonempty privilege set")
++                self.assertEqual(result.returncode, 0,
++                                 result.stdout + result.stderr)
++
++    def test_non_string_privilege(self):
++        with self.assertRaises(TypeError):
++            privileges.setppriv(privileges.PRIV_OFF,
++                                privileges.PRIV_EFFECTIVE, ["proc_fork", 42])
++
++    def test_invalid_privilege_name(self):
++        with self.assertRaises(OSError):
++            privileges.setppriv(privileges.PRIV_OFF,
++                                privileges.PRIV_EFFECTIVE,
++                                ["not_a_real_illumos_privilege"])
++
++
++@unittest.skipIf(privileges is None, "requires the illumos privileges module")
++class PrivInverseTests(unittest.TestCase):
++    def test_inversion_and_input_ownership(self):
++        # A borrowed-reference bug can free the input; isolate the test.
++        result = subprocess.run(
++            [sys.executable, "-c", textwrap.dedent("""\
++                import privileges as p
++                import sys
++                import unittest
++
++                check = unittest.TestCase()
++                names = ["proc_fork", "proc_exec"]
++                baseline = sys.getrefcount(names)
++                for _ in range(10):
++                    inverse = p.priv_inverse(names)
++                    check.assertEqual(sys.getrefcount(names), baseline)
++                    check.assertEqual(names, ["proc_fork", "proc_exec"])
++                    check.assertTrue(all(isinstance(n, str) for n in inverse))
++                    check.assertTrue(set(names).isdisjoint(inverse))
++                    check.assertEqual(set(p.priv_inverse(inverse)), set(names))
++                # The original list must remain usable and independently owned.
++                names.append("file_read")
++                check.assertEqual(len(names), 3)
++
++                all_privileges = p.priv_inverse([])
++                check.assertIn("proc_fork", all_privileges)
++                check.assertIn("proc_exec", all_privileges)
++                check.assertEqual(p.priv_inverse(all_privileges), ["none"])
++                check.assertEqual(p.priv_inverse(["all"]), ["none"])
++
++                for invalid in (None, "proc_fork", [42], [b"proc_fork"]):
++                    with check.assertRaises(TypeError):
++                        p.priv_inverse(invalid)
++                with check.assertRaises(OSError):
++                    p.priv_inverse(["not_a_real_illumos_privilege"])
++                """)], capture_output=True, text=True)
++        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
++
++
++if __name__ == "__main__":
++    unittest.main()
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Lib/test/test_rbac.py a/Lib/test/test_rbac.py
+--- a~/Lib/test/test_rbac.py	1970-01-01 00:00:00
++++ a/Lib/test/test_rbac.py	1970-01-01 00:00:00
+@@ -0,0 +1,48 @@
++"""Regression tests for illumos RBAC iterator ownership."""
++
++import subprocess
++import sys
++import textwrap
++import unittest
++
++try:
++    import rbac
++except ImportError:
++    rbac = None
++
++
++@unittest.skipIf(rbac is None, "requires the illumos rbac module")
++class IteratorTests(unittest.TestCase):
++    def test_iterator_references_and_original_reuse(self):
++        for name in ("authattr", "execattr", "userattr"):
++            with self.subTest(name=name):
++                # A broken iterator can free the original object; isolate it.
++                result = subprocess.run(
++                    [sys.executable, "-c", textwrap.dedent("""\
++                        import rbac
++                        import sys
++
++                        original = getattr(rbac, sys.argv[1])()
++                        baseline = sys.getrefcount(original)
++                        for _ in range(10):
++                            first = iter(original)
++                            assert first is original
++                            assert sys.getrefcount(original) == baseline + 1
++                            second = iter(original)
++                            assert second is original
++                            assert sys.getrefcount(original) == baseline + 2
++                            del first
++                            assert sys.getrefcount(original) == baseline + 1
++                            del second
++                            assert sys.getrefcount(original) == baseline
++                        # The original must still support iteration, even if
++                        # the database contains no entries.
++                        next(original, None)
++                        assert sys.getrefcount(original) == baseline
++                        """), name], capture_output=True, text=True)
++                self.assertEqual(result.returncode, 0,
++                                 result.stdout + result.stderr)
++
++
++if __name__ == "__main__":
++    unittest.main()
 diff -wpruN --no-dereference '--exclude=*.orig' a~/Modules/Setup.local a/Modules/Setup.local
 --- a~/Modules/Setup.local	1970-01-01 00:00:00
 +++ a/Modules/Setup.local	1970-01-01 00:00:00
@@ -1308,171 +1476,3 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/Modules/userattr.c a/Modules/
 +	0,                            /* tp_free */
 +	0,                            /* tp_is_gc */
 +};
-diff -wpruN --no-dereference '--exclude=*.orig' a~/Lib/test/test_privileges.py a/Lib/test/test_privileges.py
---- a~/Lib/test/test_privileges.py	1970-01-01 00:00:00
-+++ a/Lib/test/test_privileges.py	1970-01-01 00:00:00
-@@ -0,0 +1,112 @@
-+"""Regression tests for the illumos privileges module."""
-+
-+import subprocess
-+import sys
-+import textwrap
-+import unittest
-+
-+try:
-+    import privileges
-+except ImportError:
-+    privileges = None
-+
-+
-+@unittest.skipIf(privileges is None, "requires the illumos privileges module")
-+class SetpprivTests(unittest.TestCase):
-+    def test_multiple_privileges(self):
-+        # Keep privilege changes confined to a child process.
-+        result = subprocess.run(
-+            [sys.executable, "-c", textwrap.dedent("""\
-+                import privileges as p
-+                import sys
-+
-+                names = ["proc_fork", "proc_exec"]
-+                if not all(p.priv_ineffect(name) for name in names):
-+                    sys.exit(77)
-+                try:
-+                    assert p.setppriv(p.PRIV_OFF, p.PRIV_EFFECTIVE, names)
-+                    assert not any(p.priv_ineffect(name) for name in names)
-+                    assert p.setppriv(p.PRIV_ON, p.PRIV_EFFECTIVE, names)
-+                    assert all(p.priv_ineffect(name) for name in names)
-+                finally:
-+                    p.setppriv(p.PRIV_ON, p.PRIV_EFFECTIVE, names)
-+                """)],
-+            capture_output=True, text=True)
-+        if result.returncode == 77:
-+            self.skipTest("requires effective proc_fork and proc_exec privileges")
-+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-+
-+    def test_empty_list_clears_privilege_set(self):
-+        # Clearing permitted privileges is irreversible in this process.
-+        for which in ("PRIV_EFFECTIVE", "PRIV_PERMITTED"):
-+            with self.subTest(which=which):
-+                result = subprocess.run(
-+                    [sys.executable, "-c", textwrap.dedent("""\
-+                        import privileges as p
-+                        import sys
-+
-+                        which = getattr(p, sys.argv[1])
-+                        if p.getppriv(which) == ["none"]:
-+                            sys.exit(77)
-+                        assert p.setppriv(p.PRIV_SET, which, [])
-+                        # libc represents an empty set as the token "none".
-+                        assert p.getppriv(which) == ["none"]
-+                        """), which], capture_output=True, text=True)
-+                if result.returncode == 77:
-+                    self.skipTest("requires an initially nonempty privilege set")
-+                self.assertEqual(result.returncode, 0,
-+                                 result.stdout + result.stderr)
-+
-+    def test_non_string_privilege(self):
-+        with self.assertRaises(TypeError):
-+            privileges.setppriv(privileges.PRIV_OFF,
-+                                privileges.PRIV_EFFECTIVE, ["proc_fork", 42])
-+
-+    def test_invalid_privilege_name(self):
-+        with self.assertRaises(OSError):
-+            privileges.setppriv(privileges.PRIV_OFF,
-+                                privileges.PRIV_EFFECTIVE,
-+                                ["not_a_real_illumos_privilege"])
-+
-+
-+@unittest.skipIf(privileges is None, "requires the illumos privileges module")
-+class PrivInverseTests(unittest.TestCase):
-+    def test_inversion_and_input_ownership(self):
-+        # A borrowed-reference bug can free the input; isolate the test.
-+        result = subprocess.run(
-+            [sys.executable, "-c", textwrap.dedent("""\
-+                import privileges as p
-+                import sys
-+                import unittest
-+
-+                check = unittest.TestCase()
-+                names = ["proc_fork", "proc_exec"]
-+                baseline = sys.getrefcount(names)
-+                for _ in range(10):
-+                    inverse = p.priv_inverse(names)
-+                    check.assertEqual(sys.getrefcount(names), baseline)
-+                    check.assertEqual(names, ["proc_fork", "proc_exec"])
-+                    check.assertTrue(all(isinstance(n, str) for n in inverse))
-+                    check.assertTrue(set(names).isdisjoint(inverse))
-+                    check.assertEqual(set(p.priv_inverse(inverse)), set(names))
-+                # The original list must remain usable and independently owned.
-+                names.append("file_read")
-+                check.assertEqual(len(names), 3)
-+
-+                all_privileges = p.priv_inverse([])
-+                check.assertIn("proc_fork", all_privileges)
-+                check.assertIn("proc_exec", all_privileges)
-+                check.assertEqual(p.priv_inverse(all_privileges), ["none"])
-+                check.assertEqual(p.priv_inverse(["all"]), ["none"])
-+
-+                for invalid in (None, "proc_fork", [42], [b"proc_fork"]):
-+                    with check.assertRaises(TypeError):
-+                        p.priv_inverse(invalid)
-+                with check.assertRaises(OSError):
-+                    p.priv_inverse(["not_a_real_illumos_privilege"])
-+                """)], capture_output=True, text=True)
-+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()
-diff -wpruN --no-dereference '--exclude=*.orig' a~/Lib/test/test_rbac.py a/Lib/test/test_rbac.py
---- a~/Lib/test/test_rbac.py	1970-01-01 00:00:00
-+++ a/Lib/test/test_rbac.py	1970-01-01 00:00:00
-@@ -0,0 +1,48 @@
-+"""Regression tests for illumos RBAC iterator ownership."""
-+
-+import subprocess
-+import sys
-+import textwrap
-+import unittest
-+
-+try:
-+    import rbac
-+except ImportError:
-+    rbac = None
-+
-+
-+@unittest.skipIf(rbac is None, "requires the illumos rbac module")
-+class IteratorTests(unittest.TestCase):
-+    def test_iterator_references_and_original_reuse(self):
-+        for name in ("authattr", "execattr", "userattr"):
-+            with self.subTest(name=name):
-+                # A broken iterator can free the original object; isolate it.
-+                result = subprocess.run(
-+                    [sys.executable, "-c", textwrap.dedent("""\
-+                        import rbac
-+                        import sys
-+
-+                        original = getattr(rbac, sys.argv[1])()
-+                        baseline = sys.getrefcount(original)
-+                        for _ in range(10):
-+                            first = iter(original)
-+                            assert first is original
-+                            assert sys.getrefcount(original) == baseline + 1
-+                            second = iter(original)
-+                            assert second is original
-+                            assert sys.getrefcount(original) == baseline + 2
-+                            del first
-+                            assert sys.getrefcount(original) == baseline + 1
-+                            del second
-+                            assert sys.getrefcount(original) == baseline
-+                        # The original must still support iteration, even if
-+                        # the database contains no entries.
-+                        next(original, None)
-+                        assert sys.getrefcount(original) == baseline
-+                        """), name], capture_output=True, text=True)
-+                self.assertEqual(result.returncode, 0,
-+                                 result.stdout + result.stderr)
-+
-+
-+if __name__ == "__main__":
-+    unittest.main()

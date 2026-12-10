@@ -9,8 +9,10 @@ Making check in po
 Making check in tests
 PASS: test_check
 PASS: test_hardware
+PASS: test_raw
 PASS: test_stream_buffer_decode
 PASS: test_stream_buffer_encode
+PASS: test_stream_encoder_mt
 PASS: test_stream_flags
 PASS: test_filter_flags
 PASS: test_filter_str
@@ -24,17 +26,18 @@ PASS: test_lzip_decoder
 PASS: test_vli
 PASS: test_files.sh
 PASS: test_suffix.sh
+SKIP: test_linux_cgroup.sh
 PASS: test_compress_generated_abc
 PASS: test_compress_generated_random
 PASS: test_compress_generated_text
 PASS: test_microlzma
 PASS: test_scripts.sh
 ============================================================================
-Testsuite summary for XZ Utils 5.8.4
+Testsuite summary for XZ Utils 5.8.5
 ============================================================================
-# TOTAL: 22
-# PASS:  22
-# SKIP:  0
+# TOTAL: 25
+# PASS:  24
+# SKIP:  1
 # XFAIL: 0
 # FAIL:  0
 # XPASS: 0
