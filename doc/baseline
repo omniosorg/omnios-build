@@ -765,7 +765,6 @@ omnios system/virtualization/open-vm-tools
 omnios system/watch
 omnios system/xopen/xcu4
 omnios system/xopen/xcu6
-omnios system/xvm/ipagent
 omnios system/zones
 omnios system/zones/brand/bhyve
 omnios system/zones/brand/emu
