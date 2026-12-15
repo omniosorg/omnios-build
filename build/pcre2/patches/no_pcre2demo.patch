@@ -1,93 +1,155 @@
-diff -wpruN --no-dereference '--exclude=*.orig' a~/doc/pcre2.3 a/doc/pcre2.3
---- a~/doc/pcre2.3	1970-01-01 00:00:00
-+++ a/doc/pcre2.3	1970-01-01 00:00:00
-@@ -150,39 +150,9 @@ be used to restrict the amount of memory
- .rs
+diff -wpruN --no-dereference '--exclude=*.orig' a~/doc/man/pcre2.3 a/doc/man/pcre2.3
+--- a~/doc/man/pcre2.3	1970-01-01 00:00:00
++++ a/doc/man/pcre2.3	1970-01-01 00:00:00
+@@ -156,107 +156,9 @@ be used to restrict the amount of memory
+ .SH "USER DOCUMENTATION"
  .sp
  The user documentation for PCRE2 comprises a number of different sections. In
 -the "man" format, each of these is a separate "man page". In the HTML format,
 -each is a separate page, linked from the index page. In the plain text format,
--the descriptions of the \fBpcre2grep\fP and \fBpcre2test\fP programs are in
--files called \fBpcre2grep.txt\fP and \fBpcre2test.txt\fP, respectively. The
--remaining sections, except for the \fBpcre2demo\fP section (which is a program
+-the descriptions of the \f(CRpcre2grep\fP and \f(CRpcre2test\fP programs are in
+-files called \f(CRpcre2grep.txt\fP and \f(CRpcre2test.txt\fP, respectively. The
+-remaining sections, except for the \f(CRpcre2demo\fP section (which is a program
 -listing), and the short pages for individual functions, are concatenated in
--\fBpcre2.txt\fP, for ease of searching. The sections are as follows:
+-\f(CRpcre2.txt\fP, for ease of searching. The sections are as follows:
 +the "man" format, each of these is a separate "man page".
  .sp
--  pcre2              this document
--  pcre2-config       show PCRE2 installation configuration information
--  pcre2api           details of PCRE2's native C API
--  pcre2build         building PCRE2
--  pcre2callout       details of the pattern callout feature
--  pcre2compat        discussion of Perl compatibility
--  pcre2convert       details of pattern conversion functions
--  pcre2demo          a demonstration C program that uses PCRE2
--  pcre2grep          description of the \fBpcre2grep\fP command (8-bit only)
--  pcre2jit           discussion of just-in-time optimization support
--  pcre2limits        details of size and other limits
--  pcre2matching      discussion of the two matching algorithms
--  pcre2partial       details of the partial matching facility
--.\" JOIN
--  pcre2pattern       syntax and semantics of supported regular
--                       expression patterns
--  pcre2perform       discussion of performance issues
--  pcre2posix         the POSIX-compatible C API for the 8-bit library
--  pcre2sample        discussion of the pcre2demo program
--  pcre2serialize     details of pattern serialization
--  pcre2syntax        quick syntax reference
--  pcre2test          description of the \fBpcre2test\fP command
--  pcre2unicode       discussion of Unicode and UTF support
+-.RS 4
+-.PD 0
+-.TP 15
+-pcre2
+-.ad l
+-this document
+-.TP 15
+-pcre2\-config
+-.ad l
+-show PCRE2 installation configuration information
+-.TP 15
+-pcre2api
+-.ad l
+-details of PCRE2\(cqs native C API
+-.TP 15
+-pcre2build
+-.ad l
+-building PCRE2
+-.TP 15
+-pcre2callout
+-.ad l
+-details of the pattern callout feature
+-.TP 15
+-pcre2compat
+-.ad l
+-discussion of Perl compatibility
+-.TP 15
+-pcre2convert
+-.ad l
+-details of pattern conversion functions
+-.TP 15
+-pcre2demo
+-.ad l
+-a demonstration C program that uses PCRE2
+-.TP 15
+-pcre2grep
+-.ad l
+-description of the \f(CRpcre2grep\fP command (8\-bit only)
+-.TP 15
+-pcre2jit
+-.ad l
+-discussion of just\-in\-time optimization support
+-.TP 15
+-pcre2limits
+-.ad l
+-details of size and other limits
+-.TP 15
+-pcre2matching
+-.ad l
+-discussion of the two matching algorithms
+-.TP 15
+-pcre2partial
+-.ad l
+-details of the partial matching facility
+-.TP 15
+-pcre2pattern
+-.ad l
+-syntax and semantics of supported regular
+-expression patterns
+-.TP 15
+-pcre2perform
+-.ad l
+-discussion of performance issues
+-.TP 15
+-pcre2posix
+-.ad l
+-the POSIX\-compatible C API for the 8\-bit library
+-.TP 15
+-pcre2sample
+-.ad l
+-discussion of the pcre2demo program
+-.TP 15
+-pcre2serialize
+-.ad l
+-details of pattern serialization
+-.TP 15
+-pcre2syntax
+-.ad l
+-quick syntax reference
+-.TP 15
+-pcre2test
+-.ad l
+-description of the \f(CRpcre2test\fP command
+-.TP 15
+-pcre2unicode
+-.ad l
+-discussion of Unicode and UTF support
+-.PD
+-.RE
+-.PP
+-.ad l
 -.sp
 -In the "man" and HTML formats, there is also a short page for each C library
 +In the "man" format, there is also a short page for each C library
  function, listing its arguments and results.
- .
- .
-diff -wpruN --no-dereference '--exclude=*.orig' a~/doc/pcre2api.3 a/doc/pcre2api.3
---- a~/doc/pcre2api.3	1970-01-01 00:00:00
-+++ a/doc/pcre2api.3	1970-01-01 00:00:00
-@@ -418,18 +418,7 @@ against a non-dll PCRE2 library, you mus
- \fBpcre2.h\fP.
- .P
- The functions \fBpcre2_compile()\fP and \fBpcre2_match()\fP are used for
--compiling and matching regular expressions in a Perl-compatible manner. A
+ .SS "Authors"
+ .sp
+diff -wpruN --no-dereference '--exclude=*.orig' a~/doc/man/pcre2api.3 a/doc/man/pcre2api.3
+--- a~/doc/man/pcre2api.3	1970-01-01 00:00:00
++++ a/doc/man/pcre2api.3	1970-01-01 00:00:00
+@@ -521,14 +521,7 @@ against a non\-dll PCRE2 library, you mu
+ \f(CRpcre2.h\fP.
+ .sp
+ The functions \f(CBpcre2_compile()\fP and \f(CBpcre2_match()\fP are used for
+-compiling and matching regular expressions in a Perl\-compatible manner. A
 -sample program that demonstrates the simplest way of using them is provided in
--the file called \fIpcre2demo.c\fP in the PCRE2 source distribution. A listing
+-the file called \f(CRpcre2demo.c\fP in the PCRE2 source distribution. A listing
 -of this program is given in the
--.\" HREF
--\fBpcre2demo\fP
--.\"
+-\f(CRpcre2demo\fP
 -documentation, and the
--.\" HREF
--\fBpcre2sample\fP
--.\"
+-\f(CRpcre2sample\fP
 -documentation describes how to compile and run it.
-+compiling and matching regular expressions in a Perl-compatible manner.
- .P
++compiling and matching regular expressions in a Perl\-compatible manner.
+ .sp
  The compiling and matching functions recognize various options that are passed
  as bits in an options argument. There are also some more complicated parameters
-@@ -3568,11 +3557,7 @@ The *\fIpstart_offset\fP should be passe
- and the *\fIpoptions\fP should be passed to the next match attempt by combining
- with the application's match options using OR.
- .P
+@@ -4252,9 +4245,7 @@ The \f(CR*pstart_offset\fP should be pas
+ and the \f(CR*poptions\fP should be passed to the next match attempt by combining
+ with the application\(cqs match options using OR.
+ .sp
 -There is some code that demonstrates how to do this in the
--.\" HREF
--\fBpcre2demo\fP
--.\"
+-\f(CRpcre2demo\fP
 -sample program. The general pattern is:
 +The general pattern is:
  .sp
+ .ss \n[.ss]
  .nf
-   uint32_t app_options = ...;
-@@ -4603,9 +4588,8 @@ fail, this error is given.
+@@ -5518,9 +5509,8 @@ fail, this error is given.
+ .ad l
  .SH "SEE ALSO"
- .rs
  .sp
--\fBpcre2build\fP(3), \fBpcre2callout\fP(3), \fBpcre2demo(3)\fP,
--\fBpcre2matching\fP(3), \fBpcre2partial\fP(3), \fBpcre2posix\fP(3),
--\fBpcre2sample\fP(3), \fBpcre2unicode\fP(3).
-+\fBpcre2build\fP(3), \fBpcre2callout\fP(3), \fBpcre2matching\fP(3),
-+\fBpcre2partial\fP(3), \fBpcre2posix\fP(3), \fBpcre2unicode\fP(3).
- .
- .
- .SH AUTHOR
+-\f(CRpcre2build\fP, \f(CRpcre2callout\fP, \f(CRpcre2demo\fP,
+-\f(CRpcre2matching\fP, \f(CRpcre2partial\fP, \f(CRpcre2posix\fP,
+-\f(CRpcre2sample\fP, \f(CRpcre2unicode\fP.
++\f(CRpcre2build\fP, \f(CRpcre2callout\fP, \f(CRpcre2matching\fP,
++\f(CRpcre2partial\fP, \f(CRpcre2posix\fP, \f(CRpcre2unicode\fP.
+ .SS "Author"
+ .sp
+ Philip Hazel
