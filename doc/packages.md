@@ -99,7 +99,7 @@
 | system/library/libdbus-glib		| 0.116			| https://dbus.freedesktop.org/releases/dbus-glib/
 | system/library/mozilla-nss		| 3.135			| https://ftp.mozilla.org/pub/security/nss/releases/ https://firefox-source-docs.mozilla.org/security/nss/releases/
 | system/library/pcap			| 1.11.1		| http://www.tcpdump.org/#latest-releases
-| system/management/cloud-init		| 26.2			| https://github.com/canonical/cloud-init/releases
+| system/management/cloud-init		| 26.2.1			| https://github.com/canonical/cloud-init/releases
 | system/management/ipmitool		| 1.8.19		| https://github.com/ipmitool/ipmitool/releases
 | system/management/snmp/net-snmp	| 5.9.5.2		| https://github.com/net-snmp/net-snmp/tags
 | system/network/lldp			| 0.4alpha		| https://sourceforge.net/projects/openlldp/files/
