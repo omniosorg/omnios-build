@@ -327,6 +327,7 @@ omnios library/python-3/packaging-313 o
 omnios library/python-3/packaging-315
 omnios library/python-3/pip-313 o
 omnios library/python-3/pip-315
+omnios library/python-3/pyasn1-315
 omnios library/python-3/pycodestyle-313 o
 omnios library/python-3/pycodestyle-315
 omnios library/python-3/pycparser-313 o
