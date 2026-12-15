@@ -1,0 +1,13 @@
+diff --git a/python_ldap-3.4.8/setup.cfg b/python_ldap-3.4.8/setup.cfg
+index 7be8324..ea0df30 100644
+--- a/setup.cfg
++++ b/setup.cfg
+@@ -3,6 +3,8 @@ license_file = LICENCE
+ 
+ [_ldap]
+ defines = HAVE_SASL HAVE_TLS
++library_dirs = /opt/ooce/lib/amd64
++include_dirs = /usr/include/sasl /opt/ooce/include
+ extra_compile_args = 
+ extra_objects = 
+ 

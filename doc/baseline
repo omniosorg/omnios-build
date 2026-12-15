@@ -337,6 +337,7 @@ omnios library/python-3/pyopenssl-313 o
 omnios library/python-3/pyopenssl-315
 omnios library/python-3/pyrsistent-313 o
 omnios library/python-3/pyrsistent-315
+omnios library/python-3/python-ldap-315
 omnios library/python-3/pyyaml-313 o
 omnios library/python-3/pyyaml-315
 omnios library/python-3/rapidjson-313 o
