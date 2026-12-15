@@ -309,6 +309,7 @@ omnios library/python-3/crossenv-313 o
 omnios library/python-3/crossenv-315
 omnios library/python-3/cryptography-313 o
 omnios library/python-3/cryptography-315
+omnios library/python-3/distro-315
 omnios library/python-3/idna-313 o
 omnios library/python-3/idna-315
 omnios library/python-3/js-regex-313 o
