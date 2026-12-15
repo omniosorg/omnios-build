@@ -297,6 +297,7 @@ omnios library/print/open-printing
 omnios library/print/open-printing/ipp
 omnios library/print/open-printing/lpd
 omnios library/python-2/setuptools-27
+omnios library/python-3/argcomplete-315
 omnios library/python-3/asn1crypto-313 o
 omnios library/python-3/asn1crypto-315
 omnios library/python-3/attrs-313 o
