@@ -1,2 +1,3 @@
-TESTDONE: 2072 tests were considered during 466 seconds.
-TESTDONE: 1604 tests out of 1604 reported OK: 100%
+TESTDONE: 2167 tests were considered during 512 seconds.
+TESTDONE: 1783 tests out of 1784 reported OK: 99%
+TESTFAIL: These test cases failed: 2313
