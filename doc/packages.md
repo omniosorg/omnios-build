@@ -59,7 +59,7 @@
 | library/ncurses			| 6.6			| https://ftp.gnu.org/gnu/ncurses/
 | library/nghttp2			| 1.71.0		| https://github.com/nghttp2/nghttp2/releases
 | library/nspr				| 4.41			| http://archive.mozilla.org/pub/nspr/releases/ | https://ftp.mozilla.org/pub/security/nss/releases/
-| library/pcre2				| 10.49			| https://github.com/PhilipHazel/pcre2/releases
+| library/pcre2				| 10.50			| https://github.com/PhilipHazel/pcre2/releases
 | library/perl-5/xml-parser		| 2.61			| https://metacpan.org/pod/XML::Parser
 | library/readline			| 8.3			| https://ftp.gnu.org/gnu/readline/
 | library/readline8-patchlvl		| 006			| https://ftp.gnu.org/gnu/readline/readline-8.3-patches/
@@ -67,8 +67,8 @@
 | library/unixodbc			| 2.3.14		| http://www.unixodbc.org/download.html
 | library/xxhash			| 0.8.4			| https://github.com/Cyan4973/xxHash/releases | Currently used solely by rsync
 | library/zlib				| 1.4			| https://www.zlib.net/
-| meta/data/microcode/amd		| 20260724		| https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/log/amd-ucode
-| meta/data/microcode/intel		| 20260812		| https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases
+| meta/data/microcode/amd		| 20261210		| https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/log/amd-ucode
+| meta/data/microcode/intel		| 20261110		| https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files/releases
 | network/dns/bind			| 9.20.31		| https://ftp.isc.org/isc/bind9/ https://www.isc.org/downloads/
 | network/openssh			| 10.6p2		| https://www.mirrorservice.org/pub/OpenBSD/OpenSSH/portable/
 | network/rsync				| 3.5.2			| https://rsync.samba.org/
@@ -99,7 +99,7 @@
 | system/library/libdbus-glib		| 0.116			| https://dbus.freedesktop.org/releases/dbus-glib/
 | system/library/mozilla-nss		| 3.135			| https://ftp.mozilla.org/pub/security/nss/releases/ https://firefox-source-docs.mozilla.org/security/nss/releases/
 | system/library/pcap			| 1.11.1		| http://www.tcpdump.org/#latest-releases
-| system/management/cloud-init		| 26.2			| https://github.com/canonical/cloud-init/releases
+| system/management/cloud-init		| 26.2.1			| https://github.com/canonical/cloud-init/releases
 | system/management/ipmitool		| 1.8.19		| https://github.com/ipmitool/ipmitool/releases
 | system/management/snmp/net-snmp	| 5.9.5.2		| https://github.com/net-snmp/net-snmp/tags
 | system/network/lldp			| 0.4alpha		| https://sourceforge.net/projects/openlldp/files/
@@ -108,9 +108,9 @@
 | system/rsyslog			| 8.2610.0		| https://www.rsyslog.com/downloads/download-v8-stable/
 | system/test/epolltest			| 20240808		| https://github.com/omniosorg/epoll-test-suite/releases
 | system/test/fio			| 3.43			| https://github.com/axboe/fio/tags
-| system/watch				| 4.0.7			| https://gitlab.com/api/v4/projects/procps-ng%2Fprocps/releases https://gitlab.com/procps-ng/procps/-/releases
+| system/watch				| 4.0.8			| https://gitlab.com/api/v4/projects/procps-ng%2Fprocps/releases https://gitlab.com/procps-ng/procps/-/releases
 | terminal/screen			| 5.0.3			| https://ftp.gnu.org/gnu/screen/
-| terminal/tmux				| 3.8			| https://github.com/tmux/tmux/releases http://tmux.github.io/
+| terminal/tmux				| 3.8a			| https://github.com/tmux/tmux/releases http://tmux.github.io/
 | text/gawk				| 5.4.2			| https://ftp.gnu.org/gnu/gawk/
 | text/gnu-diffutils			| 3.12			| https://ftp.gnu.org/gnu/diffutils/
 | text/gnu-gettext			| 1.0			| https://ftp.gnu.org/pub/gnu/gettext/
@@ -119,7 +119,7 @@
 | text/gnu-sed				| 4.10			| https://ftp.gnu.org/gnu/sed/ https://savannah.gnu.org/news/?group=sed
 | text/groff				| 1.25.0		| https://ftp.gnu.org/gnu/groff/
 | text/less				| 710			| http://www.greenwoodsoftware.com/less/download.html
-| web/curl				| 8.23.0		| https://curl.haxx.se/download.html
+| web/curl				| 8.24.0		| https://curl.haxx.se/download.html
 | web/wget				| 1.25.0		| https://ftp.gnu.org/gnu/wget/
 | web/wget2				| 2.3.0			| https://ftp.gnu.org/gnu/wget/
 | library/glib2				| 2.90.2		| https://download.gnome.org/sources/glib/cache.json https://download.gnome.org/sources/glib/ | Odd minor versions are dev/unstable
@@ -134,20 +134,20 @@
 | library/python-3/coverage-315		| 7.18.0		| https://pypi.org/rss/project/coverage/releases.xml
 | library/python-3/crossenv-315		| 1.6.2			| https://pypi.org/rss/project/crossenv/releases.xml
 | library/python-3/cryptography-315	| 51.0.1		| https://pypi.org/rss/project/cryptography/releases.xml
-| library/python-3/idna-315		| 3.21			| https://pypi.org/rss/project/idna/releases.xml
+| library/python-3/idna-315		| 3.22			| https://pypi.org/rss/project/idna/releases.xml
 | library/python-3/jsonrpclib-315	| 1.2.1			| https://github.com/tcalmant/jsonrpclib/releases
 | library/python-3/jsonschema-315	| 4.26.0		| https://pypi.org/rss/project/jsonschema/releases.xml
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml
 | library/python-3/maturin-315		| 1.16.0		| https://pypi.org/rss/project/maturin/releases.xml
 | library/python-3/meson-315		| 1.12.1		| https://github.com/mesonbuild/meson/releases https://mesonbuild.com/
 | library/python-3/packaging-315	| 26.4			| https://pypi.org/rss/project/packaging/releases.xml
-| library/python-3/pip-315		| 26.3			| https://pypi.org/rss/project/pip/releases.xml
+| library/python-3/pip-315		| 26.3.1			| https://pypi.org/rss/project/pip/releases.xml
 | library/python-3/pycodestyle-315	| 2.15.0		| https://pypi.org/rss/project/pycodestyle/releases.xml
 | library/python-3/pycparser-315	| 3.12			| https://pypi.org/rss/project/pycparser/releases.xml
-| library/python-3/pycurl-315		| 7.49.0		| https://pypi.org/rss/project/pycurl/releases.xml
+| library/python-3/pycurl-315		| 7.49.1		| https://pypi.org/rss/project/pycurl/releases.xml
 | library/python-3/pyopenssl-315	| 26.5.1		| https://pypi.org/rss/project/pyOpenSSL/releases.xml
 | library/python-3/pyrsistent-315	| 0.20.0		| https://pypi.org/rss/project/pyrsistent/releases.xml
-| library/python-3/pyyaml-315		| 6.0.4			| https://pypi.org/rss/project/PyYAML/releases.xml
+| library/python-3/pyyaml-315		| 6.0.5			| https://pypi.org/rss/project/PyYAML/releases.xml
 | library/python-3/rapidjson-315	| 1.26			| https://pypi.org/rss/project/python-rapidjson/releases.xml
 | library/python-3/referencing-315	| 0.37.0		| https://pypi.org/rss/project/referencing/releases.xml
 | library/python-3/rpds-py-315		| 2026.9.1		| https://pypi.org/rss/project/rpds-py/releases.xml

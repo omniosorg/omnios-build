@@ -86,10 +86,6 @@ add_target()
 				targets[$pkg]=$ver
 				pkg=service/network/ssh
 				;;
-			terminal/tmux:*)
-				# Remove any trailing 'a'
-				ver=${ver/a/}
-				;;
 			system/rsyslog:*)
 				targets["library/fastjson"]=`pver FJSONVER`
 				targets["library/estr"]=`pver ESTRVER`

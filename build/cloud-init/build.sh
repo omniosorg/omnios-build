@@ -17,7 +17,7 @@
 . ../../lib/build.sh
 
 PROG=cloud-init
-VER=26.2
+VER=26.2.1
 DASHREV=0
 PKG=system/management/cloud-init
 SUMMARY="Cloud instance initialisation tools"
