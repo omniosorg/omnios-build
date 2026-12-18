@@ -1,0 +1,937 @@
+#!/usr/bin/ksh
+#
+# This file and its contents are supplied under the terms of the
+# Common Development and Distribution License ("CDDL"), version 1.0.
+# You may only use this file in accordance with the terms of version
+# 1.0 of the CDDL.
+#
+# A full copy of the text of the CDDL should have accompanied this
+# source. A copy of the CDDL is also available via the Internet at
+# http://www.illumos.org/license/CDDL.
+
+# Copyright 2026 OmniOS Community Edition (OmniOSce) Association.
+
+# A utility to upgrade a system running one stable release of OmniOS to a
+# newer one.
+#
+# The approach taken is to create a completely new boot environment - a
+# clone of the running system - and then modify that new boot environment
+# to set the appropriate package publishers before updating it. This leaves
+# the current running system untouched -- with one exception; prior to
+# performing the update the running system's `pkg` command is updated to the
+# latest published version if necessary.
+#
+# Stable releases have even numbers and every fourth one is a long-term
+# supported (LTS) release. An upgrade can move to any later release up to
+# and including the next LTS, but cannot go past it.
+
+PATH=/usr/bin:/usr/sbin
+unset PKG_IMAGE
+
+typeset -r prog=omnios-version-upgrade
+typeset -r cmdline="$*"
+typeset -r upgradeurl=https://omnios.org/upgrade
+typeset -r relnotesurl=https://omnios.org/releasenotes
+typeset -r logfile=/var/log/$prog-`date +%Y%m%dT%H%M%S`.log
+
+USAGE=$'[-s8?\n@(#)$Id: omnios-version-upgrade (OmniOS) 2026-12-16 $\n]
+[-author?OmniOS Community Edition (OmniOSce) Association]
+[-copyright?Copyright 2026 OmniOS Community Edition (OmniOSce) Association.]
+[-license?http://www.illumos.org/license/CDDL]
+[+NAME?omnios-version-upgrade - upgrade to a newer OmniOS release]
+[+DESCRIPTION?\bomnios-version-upgrade\b upgrades a system which is running a
+    stable release of OmniOS to a newer stable release. It must be run in the
+    global zone, either as root or by a user who has been granted the Primary
+    Administrator profile.]
+[+?The upgrade is not done in place. A new boot environment (BE) is created as
+    a clone of the running system, the package publishers in the new BE are
+    switched to the new release and then the new BE is updated. The running
+    system is left alone and remains available as a fallback once the upgrade
+    is complete. The only change made to the running system is that \bpkg\b(1)
+    itself is updated to the latest version for the current release if
+    necessary.]
+[+?When run without options, checks are made to determine whether the system
+    can be upgraded, a summary of what would be done is shown and no changes
+    are made. Use \b--dryrun\b to have the package changes planned as well, or
+    \b--confirm\b to carry out the upgrade.]
+[+?A number of checks are made for conditions which are known to cause problems
+    when moving to particular releases, such as a system which still boots with
+    GRUB or an SSH server configuration containing options which are no longer
+    supported. The upgrade will not proceed until any problems found have been
+    resolved.]
+[+?Once the upgrade is complete, the new BE must be activated and the system
+    rebooted in order to start using the new release. Anything written to the
+    running system after the new BE has been created, such as log files, will
+    not be present in the new BE so it is best not to leave too long a gap
+    before rebooting.]
+[a:activate?Activate the new boot environment once the upgrade has completed
+    successfully, so that it is used the next time the system boots.]
+[b:be-name?Use \aname\a for the new boot environment. The default is
+    \bomnios-\b followed by the name of the new release, for example
+    \bomnios-r151062\b, with a numeric suffix if that name is already in
+    use.]:[name]
+[c:confirm?Confirm that the upgrade should be performed.]
+[k:keepbe?Do not destroy the new boot environment if the upgrade fails or at
+    the end of a dry run. This can be useful when investigating a problem.]
+[n:dryrun?Create the new boot environment, switch its publishers and plan the
+    upgrade, but do not carry it out. The new boot environment is destroyed
+    again afterwards.]
+[r:release?Upgrade to \arelease\a, for example \br151058\b. The default is the
+    newest release that is available and to which the system can be upgraded
+    directly.]:[release]
+[v:verbose?Increase verbosity. Each \bpkg\b(1) command is shown as it is run.]
+[+RELEASES?OmniOS stable releases are numbered in steps of two, for example
+    \br151056\b, \br151058\b and \br151060\b. Every fourth release is a
+    long-term supported (LTS) release, such as \br151054\b and \br151062\b.]
+[+?A system can be upgraded directly to any later release up to and including
+    the next LTS release, but an upgrade cannot skip an LTS release. A system
+    running \br151054\b can therefore be upgraded straight to \br151060\b, but
+    a system running \br151050\b must first be upgraded to \br151054\b and
+    rebooted, after which this utility can be run again.]
+[+PUBLISHERS?The origins and mirrors of the \bomnios\b and \bextra.omnios\b
+    publishers are switched by replacing the name of the current release with
+    that of the new release in each URI. This means that local mirrors work too
+    as long as they use the same naming scheme as the OmniOS package servers.]
+[+?Other publishers are left as they are. If packages from another publisher
+    prevent the system from being upgraded then this will be reported when the
+    upgrade is planned, before any packages are changed.]
+[+ZONES?Zones are upgraded as part of the new boot environment. They are not
+    touched in the running system and can stay in use throughout. How each zone
+    is treated depends on its brand.]{
+	[+lipkg, sparse, pkgsrc?These zones are linked to the global zone and
+	    are upgraded along with it.]
+	[+ipkg?These zones are independent of the global zone. Each one is
+	    upgraded separately, straight after the global zone, to the same
+	    release. There is no need to detach them first.]
+	[+bhyve, kvm, emu, lx, illumos?These zones do not contain OmniOS
+	    packages and there is nothing to upgrade.]
+}
+[+?Zones which are not installed are skipped, and that includes zones which
+    have been detached. A detached \bipkg\b zone can be brought up to date
+    after the system has been rebooted by attaching it with \bzoneadm -z\b
+    \azone\a \battach -u\b.]
+[+FILES]{
+	[+/var/log/omnios-version-upgrade-\adate\a.log?A record of each run
+	    which was started with --confirm or --dryrun, including the output
+	    from \bpkg\b(1). Once the new boot environment has been upgraded, a
+	    copy is placed there too.]
+}
+[+EXIT STATUS?]{
+	[+0?Successful completion, or there was nothing to do.]
+	[+1?An error occurred.]
+	[+2?Invalid command line options were specified.]
+}
+[+EXAMPLES]{
+	[+omnios-version-upgrade?Check whether the system can be upgraded, and
+	    to which release, without changing anything.]
+	[+omnios-version-upgrade --dryrun?Additionally check that the upgrade
+	    can be planned, using a temporary boot environment.]
+	[+omnios-version-upgrade --confirm --activate?Upgrade to the newest
+	    available release and activate the new boot environment, ready for
+	    the system to be rebooted.]
+	[+omnios-version-upgrade -c -r r151058 -b r58?Upgrade to a specific
+	    release and choose the name of the new boot environment.]
+}
+[+SEE ALSO?\bpkg\b(1), \bzones\b(7), \bbeadm\b(8), \bzoneadm\b(8)]
+'
+USAGE+="[+?$upgradeurl]"
+
+typeset -i activate=0
+typeset -i confirm=0
+typeset -i keepbe=0
+typeset -i dryrun=0
+typeset -i verbose=0
+typeset bename=
+typeset release=
+
+while getopts -a "$prog" "$USAGE" opt; do
+	case $opt in
+		a) activate=1 ;;
+		b) bename="$OPTARG" ;;
+		c) confirm=1 ;;
+		k) keepbe=1 ;;
+		n) dryrun=1 ;;
+		r) release="$OPTARG" ;;
+		v) ((verbose++)) ;;
+		*) exit 2 ;;
+	esac
+done
+shift $((OPTIND - 1))
+
+if [ -t 1 ]; then
+	typeset -r c_highlight=`tput setaf 2 2>/dev/null`
+	typeset -r c_error=`tput setaf 1 2>/dev/null`
+	typeset -r c_note=`tput setaf 6 2>/dev/null`
+	typeset -r c_reset=`tput sgr0 2>/dev/null`
+else
+	typeset -r c_highlight= c_error= c_note= c_reset=
+fi
+
+function fatal {
+	print -u2 "${c_error}FATAL: $*${c_reset}"
+	exit 1
+}
+
+function warning {
+	print -u2 "${c_error}"
+	print -u2 "******************************************************"
+	print -u2 "WARNING: $*"
+	print -u2 "******************************************************"
+	print -u2 "${c_reset}"
+}
+
+function note {
+	print "${c_note}"
+	print "******************************************************"
+	print "$*"
+	print "******************************************************"
+	print "${c_reset}"
+}
+
+function problem {
+	print -u2 "${c_error}PROBLEM: $*${c_reset}"
+	((nproblems++))
+}
+
+function usage {
+	getopts -a "$prog" "$USAGE" opt '-?'
+	exit 2
+}
+
+function start_log {
+	typeset file="$1"; shift
+
+	mkfifo -m 600 $tmpdir/fifo || fatal "Could not create a FIFO"
+	(
+		trap '' HUP INT TERM
+		exec "$@" nawk -v logf="$file" '{
+			print
+			fflush("/dev/stdout")
+			# Strip colour codes
+			gsub(/\033\[[0-9;]*m|\033\(B|\017/, "")
+			print >> logf
+			fflush(logf)
+		}'
+	) < $tmpdir/fifo &
+	logpid=$!
+	exec 3>&1 4>&2 > $tmpdir/fifo 2>&1
+	rm -f $tmpdir/fifo
+}
+
+function stop_log {
+	((logpid)) || return
+	exec >&3 2>&4 3>&- 4>&-
+	wait $logpid
+	logpid=0
+}
+
+typeset tmpdir=
+typeset altroot=
+typeset -i becreated=0
+typeset -i logpid=0
+typeset -i logsaved=0
+
+function unwind {
+	((logpid)) && ! kill -0 $logpid 2>/dev/null && stop_log
+	if ((becreated)); then
+		print
+		note "Clean up"
+		print "Cleaning up, please wait..."
+		$PFEXEC $BEADM umount $bename >/dev/null 2>&1
+		if ((keepbe)); then
+			print "Boot environment $bename has been kept."
+		else
+			$PFEXEC $BEADM destroy -fFs $bename >/dev/null 2>&1
+		fi
+	fi
+	# The mount point is only removed if it is empty, in case the BE
+	# could not be unmounted.
+	[ -n "$altroot" ] && rmdir $altroot 2>/dev/null
+	((logsaved)) && print "A log of this run has been saved in $logfile"
+	stop_log
+	[ -n "$tmpdir" ] && rm -rf $tmpdir
+}
+
+trap unwind EXIT
+trap 'exit 1' HUP INT TERM PIPE
+
+(($# > 0)) && usage
+if ((activate + dryrun > 1)); then
+	print -u2 "$prog: --activate and --dryrun are incompatible"
+	exit 2
+fi
+
+function find_cmd {
+	typeset cmd="$1"; shift
+	typeset -M toupper var="$cmd"
+	typeset -n path="$var"
+	path=`whence -fp "$cmd"`
+	if (($? != 0)) || [ ! -x "$path" ]; then
+		fatal "Cannot find executable '$cmd' in PATH; $*"
+	fi
+}
+
+function lc_pkg {
+	((verbose)) && print -u 2 "PKG: $@"
+	LC_ALL=C $PFEXEC $PKG "$@"
+}
+
+function be_pkg {
+	lc_pkg -R $altroot "$@"
+}
+
+function is_lts {
+	typeset -i rel=$1
+
+	(( (rel + 2) % 8 == 0 ))
+}
+
+function relname {
+	typeset -i rel=$1
+
+	if is_lts $rel; then
+		print "r$rel (LTS)"
+	else
+		print "r$rel (stable)"
+	fi
+}
+
+function repo_version {
+	typeset uri="$1"
+
+	PFEXEC= lc_pkg list -H -o branch -g "$uri" -n release/name 2>/dev/null
+}
+
+function zone_installed {
+	case "$1" in
+		configured|incomplete)	return 1 ;;
+	esac
+	return 0
+}
+
+function switch_publishers {
+	typeset root="$1"
+	typeset name="$2"
+	typeset pub sticky syspub enabled type status uri proxy
+	typeset newuri add remove pubs
+	typeset -a args
+
+	print "Switching publishers for $name"
+	pubs=`lc_pkg -R "$root" publisher -HF tsv` ||
+	    fatal "Could not read the publishers for $name"
+	print -r -- "$pubs" | \
+	    while IFS=$'\t' read pub sticky syspub enabled type status uri \
+	    proxy; do
+		[ -n "${publishers[$pub]}" ] || continue
+		case "$type" in
+			origin)	add=-g; remove=-G ;;
+			mirror)	add=-m; remove=-M ;;
+			*)	continue ;;
+		esac
+		newuri=${uri//r$srcrel/r$tgtrel}
+		if [ "$newuri" = "$uri" ]; then
+			print "    $pub: $uri (not changed)"
+			continue
+		fi
+		print "    $pub: $newuri"
+		args=($remove "$uri" $add "$newuri")
+		[ "$proxy" != "-" ] && args+=(--proxy "$proxy")
+		lc_pkg -R "$root" set-publisher "${args[@]}" $pub ||
+		    fatal "Failed to switch $type for the $pub publisher"\
+		    "in $name"
+	done
+}
+
+typeset -r plansummary='
+import json, sys
+
+def summarise(name, plan):
+    rel = "-"
+    for old, new in plan.get("change-packages", []):
+        if "/release/name@" in new:
+            rel = new.rsplit("-", 1)[1].split(":")[0]
+    print(name,
+        len(plan.get("add-packages", [])),
+        len(plan.get("remove-packages", [])),
+        len(plan.get("change-packages", [])),
+        rel)
+
+plan = json.loads(sys.stdin.readline())
+summarise(sys.argv[1], plan)
+for child in plan.get("child-images", []):
+    summarise(child.get("image-name"), child)
+'
+
+function plan_image {
+	typeset root="$1"; shift
+	typeset name="$1"; shift
+	typeset image add remove change rel
+	typeset -i rc
+
+	lc_pkg -R "$root" update -f "$@" -n --parsable=0 > $tf
+	rc=$?
+	((rc == 4)) && fatal "No packages need updating in $name"
+	((rc == 0)) || fatal "Upgrade planning failed for $name"
+
+	$PYTHON3 -c "$plansummary" "$name" < $tf | \
+	    while read image add remove change rel; do
+		printf "    %-24s %7d %7d %7d  %s\n" \
+		    "$image" $add $remove $change $rel
+		planned[$image]=$rel
+		[ "${rel%%.*}" = "$tgtrel" ] ||
+		    fatal "The plan for $image does not upgrade it to r$tgtrel"
+		[ "$rel" = "${planned[global]}" ] ||
+		    fatal "The plan for $image would leave it at a different"\
+		    "version to the global zone"
+	done
+	[ -n "${planned[$name]}" ] || fatal "Could not read the plan for $name"
+}
+
+typeset -A publishers=(
+	[omnios]=core
+	[extra.omnios]=extra
+)
+
+typeset -A brands=(
+	[lipkg]=(	type=linked )
+	[sparse]=(	type=linked )
+	[pkgsrc]=(	type=linked )
+	[ipkg]=(	type=image )
+	[bhyve]=(	type=none )
+	[kvm]=(		type=none )
+	[emu]=(		type=none )
+	[lx]=(		type=none )
+	[illumos]=(	type=none )
+)
+
+typeset -A actions=(
+	[linked]="upgraded with the global zone"
+	[image]="upgraded separately"
+	[none]="nothing to upgrade"
+	[unknown]="unknown brand, will not be upgraded"
+	[skipped]="not installed, skipped"
+)
+
+# Checks for conditions which are known to cause problems for an upgrade.
+typeset -A checks=(
+	[grub]=(
+		release=151054
+		func=check_grub
+		desc="that the system does not boot with GRUB"
+	)
+	[sshd]=(
+		release=151028
+		func=check_sshd
+		desc="for legacy options in the SSH server configuration"
+	)
+)
+
+# GRUB is no longer supported and a system which still uses it will not boot
+# the new release.
+function check_grub {
+	typeset -i rel=${checks[grub].release}
+	typeset rootds=`zfs list -Ho name /`
+	typeset bootdir=`zfs get -Ho value mountpoint "${rootds%%/*}"`/boot
+
+	egrep -is '^BE_HAS_GRUB=true' /etc/default/be 2>/dev/null ||
+	    { [ -f $bootdir/grub/menu.lst ] && [ ! -f $bootdir/menu.lst ]; } ||
+	    return 0
+
+	problem "This system boots with GRUB"
+	cat <<- EOM
+	GRUB is not supported from r$rel onwards. Migrate to the illumos boot
+	loader before upgrading, see https://omnios.org/info/loader
+
+	EOM
+	return 1
+}
+
+# The SunSSH compatibility options which are no longer recognised by OpenSSH.
+# sshd will not start if any of them is present in its configuration.
+typeset sunsshopts="GssapiStoreDelegatedCredentials|KmfPolicyDatabase"
+sunsshopts+="|KmfPolicyName|LookupClientHostnames|MaxAuthTriesLog"
+sunsshopts+="|PreUserAuthHook|TrustedAnchorKeystore|UseFips140"
+sunsshopts+="|UseOpensslEngine|UseUnsupportedSshv1"
+
+function check_sshd {
+	typeset -i rel=${checks[sshd].release}
+	typeset root cfg found
+	typeset -i rc=0
+
+	for root in "" "${livezoneroots[@]}"; do
+		cfg=$root/etc/ssh/sshd_config
+		found=`$PFEXEC egrep -in \
+		    "^[[:space:]]*($sunsshopts)"'([[:space:]=]|$)' \
+		    $cfg 2>/dev/null`
+		[ -n "$found" ] || continue
+		((rc == 0)) &&
+		    problem "Unsupported options in the SSH server settings"
+		print "$found" | sed "s#^#    $cfg:#"
+		rc=1
+	done
+	((rc == 0)) && return 0
+
+	cat <<- EOM
+	These are not supported from r$rel onwards and the SSH service will not
+	start until they are removed, see https://omnios.org/info/sunssh
+
+	EOM
+	return 1
+}
+
+###########################################################################
+# Pre-flight checks
+
+tmpdir=`mktemp -d /tmp/$prog.XXXXXX`
+[ -d "$tmpdir" ] || fatal "mktemp failed"
+typeset -r tf=$tmpdir/plan
+
+print "$prog $cmdline" > $tmpdir/log
+print "Started at `date`" >> $tmpdir/log
+start_log $tmpdir/log
+
+note "Pre-flight"
+
+typeset -r osid=`awk -F= '$1 == "ID" { print $2 }' /etc/os-release`
+typeset -r osver=`awk -F= '$1 == "VERSION_ID" { print $2 }' /etc/os-release`
+
+[ "$osid" = omnios ] || fatal "This system is running $osid, not omnios"
+print "System is running OmniOS $osver"
+
+[[ $osver == r+([0-9])*([a-z]) ]] ||
+    fatal "Cannot determine the OmniOS release from '$osver'"
+typeset srcver=${osver#r}
+typeset -ri srcrel=${srcver%%+([a-z])}
+
+((srcrel % 2)) && fatal "This system is running the bloody release."\
+    "This utility only upgrades between stable releases."
+
+[ `zonename` = global ] ||
+    fatal "This utility cannot be run within a non-global zone"
+print "System is a global zone"
+
+find_cmd beadm
+find_cmd pkg
+find_cmd python3
+find_cmd zoneadm
+
+typeset PFEXEC=
+typeset pfexec=
+typeset -i uid=`id -u`
+if ((uid == 0)); then
+	print "Running as root"
+else
+	find_cmd pfexec
+	pfexec="pfexec "
+
+	profiles | egrep -s '^(All|Primary Administrator)' || fatal "You do"\
+	    "not appear to have Primary Administrator on this machine"
+	print "Primary Administrator profile found"
+
+	typeset -i pfexecid=`$PFEXEC id -u`
+	((pfexecid == 0)) || fatal "pfexec does not seem to get you uid 0"
+	print "pfexec works to raise privileges"
+fi
+
+typeset -r curbe=`$BEADM list -H | awk -F';' '$3 ~ /N/ { print $1 }'`
+[ -n "$curbe" ] || fatal "Could not determine the current boot environment"
+print "Current boot environment is $curbe"
+
+# The omnios publisher in the global zone tells us where to find packages
+# for other releases.
+typeset coreuri=
+typeset otherpubs=
+lc_pkg publisher -HF tsv | \
+    while IFS=$'\t' read pub sticky syspub enabled type status uri proxy; do
+	if [ -z "${publishers[$pub]}" ]; then
+		[[ " $otherpubs " == *" $pub "* ]] || otherpubs+=" $pub"
+		continue
+	fi
+	[ "$pub" = omnios ] && [ "$type" = origin ] || continue
+	[ -z "$coreuri" ] && [[ $uri == *r$srcrel* ]] && coreuri=$uri
+done
+[ -n "$coreuri" ] || fatal "The omnios publisher does not have an origin"\
+    "for r$srcrel so the location of other releases cannot be determined."\
+    "Check the output of 'pkg publisher'."
+print "Packages for r$srcrel come from $coreuri"
+
+###########################################################################
+# Select the target release
+
+# The most recent LTS release which is not newer than the running release.
+# The next LTS after that is as far as this system can be upgraded.
+typeset -i lts maxrel rel
+((lts = srcrel - (srcrel + 2) % 8))
+((maxrel = lts + 8))
+
+typeset -i tgtrel=0
+typeset tgtver=
+typeset valid=
+for ((rel = srcrel + 2; rel <= maxrel; rel += 2)); do
+	valid+="${valid:+, }r$rel"
+done
+
+if [ -n "$release" ]; then
+	[[ $release == ?(r)+([0-9]) ]] ||
+	    fatal "'$release' is not a valid release, expected one of $valid"
+	rel=${release#r}
+	((rel > srcrel && rel <= maxrel && rel % 2 == 0)) ||
+	    fatal "This system cannot be upgraded directly from r$srcrel to"\
+	    "r$rel. The possible targets are $valid. See $upgradeurl"
+	print "Checking that r$rel is available..."
+	tgtver=`repo_version "${coreuri//r$srcrel/r$rel}"`
+	[ "${tgtver%%.*}" = "$rel" ] ||
+	    fatal "Could not find r$rel at ${coreuri//r$srcrel/r$rel}"
+	tgtrel=$rel
+else
+	print "Looking for the newest available release..."
+	for ((rel = maxrel; rel > srcrel; rel -= 2)); do
+		tgtver=`repo_version "${coreuri//r$srcrel/r$rel}"`
+		[ "${tgtver%%.*}" = "$rel" ] || continue
+		tgtrel=$rel
+		break
+	done
+fi
+
+if ((tgtrel == 0)); then
+	print
+	print "No newer release is available for this system which is already"
+	print "running the latest, `relname $srcrel`."
+	print "Use 'pkg update' to keep it up to date."
+	exit 0
+fi
+typeset -r tgtrel
+print "Target release is `relname $tgtrel`, version $tgtver"
+
+###########################################################################
+# Select the name of the new boot environment
+
+if [ -n "$bename" ]; then
+	[[ $bename == [A-Za-z0-9]*([A-Za-z0-9._:-]) ]] ||
+	    fatal "'$bename' is not a valid boot environment name"
+	$BEADM list -H "$bename" >/dev/null 2>&1 &&
+	    fatal "Boot environment $bename already exists"
+else
+	bename="omnios-r$tgtrel"
+	if $BEADM list -H "$bename" >/dev/null 2>&1; then
+		typeset -i i=1
+		while $BEADM list -H "$bename-$i" >/dev/null 2>&1; do
+			((i++))
+		done
+		bename+="-$i"
+	fi
+fi
+typeset -r bename
+print "New boot environment will be called $bename"
+
+###########################################################################
+# Zones
+
+typeset -i nzones=0
+typeset skippedzones=
+typeset -a livezoneroots
+typeset zid zname zstate zpath zuuid zbrand zrest ztype
+
+$ZONEADM list -ncp | \
+    while IFS=: read zid zname zstate zpath zuuid zbrand zrest; do
+	ztype=${brands[$zbrand].type}
+	if [ -z "$ztype" ]; then
+		ztype=unknown
+	elif [ "$ztype" != none ] && ! zone_installed "$zstate"; then
+		[ "$ztype" = image ] && skippedzones+=" $zname"
+		ztype=skipped
+	fi
+	case $ztype in
+		linked|image)	livezoneroots+=("$zpath/root") ;;
+	esac
+	if ((nzones++ == 0)); then
+		print
+		printf "%-20s %-8s %-11s %s\n" ZONE BRAND STATE ACTION
+	fi
+	printf "%-20s %-8s %-11s %s\n" \
+	    "$zname" "$zbrand" "$zstate" "${actions[$ztype]}"
+done
+
+###########################################################################
+# Release-specific checks
+
+typeset -i nproblems=0
+typeset check
+
+((nzones)) && print
+for check in "${!checks[@]}"; do
+	rel=${checks[$check].release}
+	((srcrel < rel && tgtrel >= rel)) || continue
+	print "Checking ${checks[$check].desc}"
+	${checks[$check].func}
+done
+((nproblems)) && fatal "The problems shown above must be resolved before"\
+    "this system can be upgraded to r$tgtrel"
+
+###########################################################################
+# Summary
+
+note "Upgrade from `relname $srcrel` to `relname $tgtrel`"
+
+typeset relrange="release r$tgtrel"
+((tgtrel > srcrel + 2)) && relrange="releases r$((srcrel + 2)) to r$tgtrel"
+
+cat <<- EOM
+	This utility will create a new boot environment (BE) called
+	    $bename
+	and upgrade it to OmniOS r$tgtrel, leaving the current BE ($curbe)
+	untouched and suitable for rollback.
+
+	Before upgrading, read the release notes for $relrange,
+	paying particular attention to any upgrade notes there.
+	    $relnotesurl
+	    $upgradeurl
+
+EOM
+
+if [ -n "$otherpubs" ]; then
+	cat <<- EOM
+	The following additional package publishers are configured and will
+	not be changed. If packages from them prevent the upgrade then this
+	will be reported before any changes are made.
+	   $otherpubs
+
+	EOM
+fi
+
+if ((tgtrel == maxrel)); then
+	((rel = maxrel + 2))
+	tgtver=`repo_version "${coreuri//r$srcrel/r$rel}"`
+	if [ "${tgtver%%.*}" = "$rel" ]; then
+		cat <<- EOM
+		A release newer than r$tgtrel is available but upgrades cannot
+		skip an LTS release. To go further, run this utility again once
+		the system is running r$tgtrel.
+
+		EOM
+	fi
+fi
+
+if ((!confirm && !dryrun)); then
+	cat <<- EOM
+	No changes have been made.
+
+	Run with --dryrun to create the new BE and check that the upgrade
+	can be planned without carrying it out, or with --confirm to start
+	the upgrade. The new BE will only be activated if the --activate
+	option is given. Use --man to see all of the available options.
+	EOM
+	exit 0
+fi
+
+stop_log
+$PFEXEC cp $tmpdir/log $logfile || fatal "Could not create $logfile"
+logsaved=1
+start_log $logfile $PFEXEC
+print "This run is being logged to $logfile"
+
+###########################################################################
+# Update `pkg` if necessary and can be done in a way that does not
+# require anything more than a simple package update.
+
+note "Check pkg(1) version"
+
+typeset -A planned
+typeset image add remove relver
+typeset -i rc
+typeset -i tochange=0
+lc_pkg update -n --parsable=0 pkg > $tf
+rc=$?
+if ((rc == 0)); then
+	$PYTHON3 -c "$plansummary" pkg < $tf | \
+	    read image add remove tochange relver
+elif ((rc == 4)); then
+	: # RC 4 means there is nothing to do
+else
+	fatal "pkg update check failed"
+fi
+if ((tochange == 0)); then
+	print "pkg(1) is up to date."
+elif ((dryrun)); then
+	print "pkg(1) is out of date and would be updated before upgrading."
+elif ((tochange == 1)); then
+	print "pkg(1) is out of date but can be updated safely. Updating..."
+	lc_pkg update -v pkg || fatal "Failed to update pkg(1)"
+else
+	fatal "pkg(1) is out of date; please update the package/pkg package"\
+	    "(pkg update pkg)"
+fi
+
+###########################################################################
+# Create the new boot environment
+
+note "Create BE"
+
+altroot=`mktemp -d /tmp/upgrade.XXXXXX`
+[ -d "$altroot" ] || fatal "Failed to create directory for mount point"
+
+print "Creating BE $bename"
+$PFEXEC $BEADM create $bename || fatal "Failed to create BE $bename"
+becreated=1
+print "Mounting BE $bename on $altroot"
+$PFEXEC $BEADM mount $bename $altroot || fatal "Failed to mount BE"
+
+# Find the zones within the new BE which contain packages. zoneadm reports
+# their paths including the BE mount point.
+typeset -a linkedzones imagezones
+typeset -A zoneroot
+
+$PFEXEC $ZONEADM -R $altroot list -ncp | \
+    while IFS=: read zid zname zstate zpath zuuid zbrand zrest; do
+	zone_installed "$zstate" || continue
+	case "${brands[$zbrand].type}" in
+		linked)	linkedzones+=("$zname") ;;
+		image)	imagezones+=("$zname") ;;
+		*)	continue ;;
+	esac
+	zoneroot[$zname]="$zpath/root"
+	$PFEXEC test -f "$zpath/root/var/pkg/pkg5.image" ||
+	    fatal "The root of zone $zname was not found in the new BE."\
+	    "The zone may need to be detached before upgrading."
+done
+
+###########################################################################
+# Switch publishers
+
+note "Configure publishers"
+
+switch_publishers $altroot "the global zone"
+for zname in "${linkedzones[@]}" "${imagezones[@]}"; do
+	switch_publishers "${zoneroot[$zname]}" "zone $zname"
+done
+
+print
+be_pkg publisher
+
+###########################################################################
+# First inspect the plan to make sure it looks sensible
+
+note "Verify upgrade plan"
+
+print "Planning the upgrade, this can take a few minutes..."
+print
+printf "    %-24s %7s %7s %7s  %s\n" IMAGE INSTALL REMOVE UPDATE VERSION
+plan_image $altroot global -r
+for zname in "${linkedzones[@]}"; do
+	[ -n "${planned[zone:$zname]}" ] ||
+	    fatal "Zone $zname is not included in the upgrade plan"
+done
+for zname in "${imagezones[@]}"; do
+	plan_image "${zoneroot[$zname]}" "zone:$zname"
+done
+
+print
+print "Upgrade plan looks ok"
+
+((dryrun)) && exit 0
+
+###########################################################################
+# Upgrade
+
+note "Upgrade BE"
+
+be_pkg update -f -r || fatal "Package update failed"
+keepbe=1
+
+typeset failedzones=
+for zname in "${imagezones[@]}"; do
+	note "Upgrade zone $zname"
+	lc_pkg -R "${zoneroot[$zname]}" update -f && continue
+	failedzones+=" $zname"
+	warning "The upgrade of zone $zname failed"
+done
+
+# There should be no packages which did not update, but let's check and
+# issue a warning if we find any.
+typeset -i updates=`be_pkg list -uH 2>/dev/null | wc -l`
+if ((updates > 0)); then
+	print
+	warning "The following packages failed to update"
+	be_pkg list -u
+	print
+fi
+
+note "Finalise BE"
+
+typeset -r newver=`awk -F= '$1 == "VERSION_ID" { print $2 }' \
+    $altroot/etc/os-release`
+# The log up to this point is useful to have in the new BE too.
+$PFEXEC cp $logfile $altroot$logfile
+$PFEXEC $BEADM umount $bename || fatal "Failed to unmount BE"
+becreated=0
+if ((activate)); then
+	$PFEXEC $BEADM activate $bename || fatal "Failed to activate new BE"
+fi
+
+print "$c_highlight"
+cat <<EOM
+****************************************************************
+A new boot environment called $bename has been created and
+has been successfully upgraded to OmniOS $newver
+
+EOM
+if ((activate)); then
+	cat <<EOM
+This boot environment has been activated and will be used on the
+next system boot. When you are ready to switch to it, utter:
+
+	${pfexec}init 6
+EOM
+else
+	cat <<EOM
+This boot environment has ${c_error}NOT been activated${c_highlight}.
+When you are ready to switch to it, utter:
+
+	${pfexec}beadm activate $bename
+
+and reboot into it:
+
+	${pfexec}init 6
+EOM
+fi
+
+cat <<EOM
+
+Changes made to the running system from now on will not be present
+in the new boot environment, so it is best to reboot soon.
+
+Should you need to return to r$srcrel after rebooting, utter:
+
+	${pfexec}beadm activate $curbe
+	${pfexec}init 6
+EOM
+
+if [ -n "$failedzones" ]; then
+	cat <<EOM
+
+The upgrade of the following zones ${c_error}failed${c_highlight}:
+   $failedzones
+After rebooting, each can be brought up to date with:
+
+	${pfexec}zoneadm -z <zone> detach
+	${pfexec}zoneadm -z <zone> attach -u
+EOM
+fi
+
+if [ -n "$skippedzones" ]; then
+	cat <<EOM
+
+The following ipkg zones are not installed and were skipped:
+   $skippedzones
+After rebooting, a detached zone can be brought up to date with:
+
+	${pfexec}zoneadm -z <zone> attach -u
+EOM
+fi
+
+cat <<EOM
+****************************************************************
+EOM
+print "$c_reset"
+exit 0
+
