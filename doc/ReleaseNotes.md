@@ -4,6 +4,48 @@
 
 # Release Notes for OmniOSce v11 r151054
 
+## r151054ch (2026-12-21)
+Weekly release for w/c 21st of December 2026.
+> This update requires a reboot
+
+### Security Fixes
+
+- [curl(1)](https://man.omnios.org/curl) has been updated to version 8.24.0,
+  fixing [multiple security issues](https://curl.se/docs/vuln-8.22.0.html).
+
+- [vim(1)](https://man.omnios.org/vim) has been updated to version 9.2.1541,
+  fixing
+  [multiple security issues](https://github.com/vim/vim/security/advisories).
+
+- `PyYAML` has been updated to version 6.0.5, fixing a denial of service
+  through very long base 60 integers
+  ([CVE-2026-142207](https://www.cve.org/CVERecord?id=CVE-2026-142207)).
+
+- Updated AMD CPU microcode to 20261210.
+
+- Updated Intel CPU microcode to 20261110.
+
+### Other Changes
+
+- `pcre2` has been updated to version 10.50.
+
+- Fixed two problems in the `ena` network driver, used on Amazon EC2. A
+  device did not always recover after a reset, and a late completion of a
+  timed out admin command could be written to a stale buffer.
+
+- `zoneadm attach -u` for `ipkg` and `lipkg` zones now updates the whole
+  zone to match the global zone. Previously it only installed the global
+  zone's version of `entire`, which failed if the zone's illumos packages were
+  older, and packages outside the incorporations were not updated.
+
+- `zoneadmd` now posts sysevents when a zone changes state, and `libzonecfg`
+  when a zone's configuration changes. `libstmf` now posts a sysevent when an
+  administrative operation completes.
+
+<br>
+
+---
+
 ## r151054cf (2026-12-10)
 Weekly release for w/c 7th of December 2026.
 > This is a non-reboot update
