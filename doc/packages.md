@@ -57,7 +57,7 @@
 | library/lzlib				| 1.16			| https://download.savannah.gnu.org/releases/lzip/lzlib/
 | library/nettle			| 4.0			| https://ftp.gnu.org/gnu/nettle/ https://www.lysator.liu.se/~nisse/nettle/ | Used solely by chrony
 | library/ncurses			| 6.6			| https://ftp.gnu.org/gnu/ncurses/
-| library/nghttp2			| 1.71.0		| https://github.com/nghttp2/nghttp2/releases
+| library/nghttp2			| 1.72.0		| https://github.com/nghttp2/nghttp2/releases
 | library/nspr				| 4.41			| http://archive.mozilla.org/pub/nspr/releases/ | https://ftp.mozilla.org/pub/security/nss/releases/
 | library/pcre2				| 10.50			| https://github.com/PhilipHazel/pcre2/releases
 | library/perl-5/xml-parser		| 2.61			| https://metacpan.org/pod/XML::Parser
