@@ -138,7 +138,7 @@
 | library/python-3/jsonrpclib-315	| 1.2.1			| https://github.com/tcalmant/jsonrpclib/releases
 | library/python-3/jsonschema-315	| 4.26.0		| https://pypi.org/rss/project/jsonschema/releases.xml
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml
-| library/python-3/maturin-315		| 1.16.0		| https://pypi.org/rss/project/maturin/releases.xml
+| library/python-3/maturin-315		| 1.17.0		| https://pypi.org/rss/project/maturin/releases.xml
 | library/python-3/meson-315		| 1.12.1		| https://github.com/mesonbuild/meson/releases https://mesonbuild.com/
 | library/python-3/packaging-315	| 26.4			| https://pypi.org/rss/project/packaging/releases.xml
 | library/python-3/pip-315		| 26.3.1			| https://pypi.org/rss/project/pip/releases.xml
