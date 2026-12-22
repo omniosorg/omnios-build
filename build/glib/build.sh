@@ -19,6 +19,7 @@
 
 PROG=glib
 VER=2.88.4
+DASHREV=1
 PKG=library/glib2
 SUMMARY="GNOME utility library"
 DESC="The GNOME general-purpose utility library"
