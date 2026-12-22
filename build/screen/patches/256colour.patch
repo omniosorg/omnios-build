@@ -18,7 +18,7 @@ bash test.sh
 diff -wpruN --no-dereference '--exclude=*.orig' a~/display.c a/display.c
 --- a~/display.c	1970-01-01 00:00:00
 +++ a/display.c	1970-01-01 00:00:00
-@@ -1341,8 +1341,7 @@ void SetColor(uint32_t foreground, uint3
+@@ -1342,8 +1342,7 @@ void SetColor(uint32_t foreground, uint3
  			f = D_CCO == 88 && D_CAF ? color256to88(f) : color256to16(f);
  		}
  		if (D_CAF) {
@@ -28,7 +28,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/display.c a/display.c
  		}
  		
  	}
-@@ -1379,8 +1378,7 @@ void SetColor(uint32_t foreground, uint3
+@@ -1380,8 +1379,7 @@ void SetColor(uint32_t foreground, uint3
  			b = D_CCO == 88 && D_CAB ? color256to88(b) : color256to16(b);
  		}
  		if (D_CAB) {

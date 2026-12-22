@@ -4,7 +4,7 @@
 diff -wpruN --no-dereference '--exclude=*.orig' a~/configure.ac a/configure.ac
 --- a~/configure.ac	1970-01-01 00:00:00
 +++ a/configure.ac	1970-01-01 00:00:00
-@@ -312,21 +312,8 @@
+@@ -312,21 +312,8 @@ fi], [sitefndir=${datadir}/${tzsh_name}/
  dnl Add /usr/local/share/zsh/site-functions if not yet present
  dnl owing to $sitefndir, whether or not explicitly given.
  dnl If not explicitly given, it hasn't been expanded yet.
