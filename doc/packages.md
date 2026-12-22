@@ -28,7 +28,7 @@
 | developer/nasm			| 3.02			| http://www.nasm.us/pub/nasm/releasebuilds
 | developer/parser/bison		| 3.8.2			| https://ftp.gnu.org/gnu/bison/
 | developer/pkg-config			| 0.29.2		| https://pkg-config.freedesktop.org/releases
-| developer/versioning/git		| 2.56.1		| https://www.kernel.org/pub/software/scm/git https://git-scm.com/
+| developer/versioning/git		| 2.98.0		| https://www.kernel.org/pub/software/scm/git https://git-scm.com/
 | developer/versioning/mercurial	| 7.2.6			| https://www.mercurial-scm.org/release/?M=D https://www.mercurial-scm.org/wiki/WhatsNew
 | developer/versioning/sccs		| 5.09			| https://sourceforge.net/projects/sccs/files/
 | driver/tuntap				| 1.3.3			| https://github.com/kaizawa/tuntap/tags
@@ -57,7 +57,7 @@
 | library/lzlib				| 1.16			| https://download.savannah.gnu.org/releases/lzip/lzlib/
 | library/nettle			| 4.0			| https://ftp.gnu.org/gnu/nettle/ https://www.lysator.liu.se/~nisse/nettle/ | Used solely by chrony
 | library/ncurses			| 6.6			| https://ftp.gnu.org/gnu/ncurses/
-| library/nghttp2			| 1.71.0		| https://github.com/nghttp2/nghttp2/releases
+| library/nghttp2			| 1.72.0		| https://github.com/nghttp2/nghttp2/releases
 | library/nspr				| 4.41			| http://archive.mozilla.org/pub/nspr/releases/ | https://ftp.mozilla.org/pub/security/nss/releases/
 | library/pcre2				| 10.50			| https://github.com/PhilipHazel/pcre2/releases
 | library/perl-5/xml-parser		| 2.61			| https://metacpan.org/pod/XML::Parser
@@ -74,7 +74,7 @@
 | network/rsync				| 3.5.2			| https://rsync.samba.org/
 | network/service/isc-dhcp		| 4.4.3-P1		| https://ftp.isc.org/isc/dhcp/ https://www.isc.org/downloads/
 | network/socat				| 1.8.1.3		| http://www.dest-unreach.org/socat/download/
-| network/test/iperf			| 3.22.1		| https://github.com/esnet/iperf/releases
+| network/test/iperf			| 3.22.2		| https://github.com/esnet/iperf/releases
 | network/test/netperf			| 2.7.0			| https://github.com/HewlettPackard/netperf/tags
 | runtime/java/openjdk11		| 11.0.33.1+1		| https://github.com/openjdk/jdk11u/tags
 | runtime/java/openjdk17		| 17.0.21.1+2		| https://github.com/openjdk/jdk17u/tags
@@ -92,7 +92,7 @@
 | shell/bash5-completions		| 2.19.0		| https://github.com/scop/bash-completion/releases
 | shell/pipe-viewer			| 1.12.7		| http://www.ivarch.com/programs/pv.shtml
 | shell/tcsh				| 6.24.16		| https://github.com/tcsh-org/tcsh/tags
-| shell/zsh				| 5.9.2			| https://sourceforge.net/projects/zsh/files/zsh
+| shell/zsh				| 5.9.3			| https://sourceforge.net/projects/zsh/files/zsh
 | system/cpuid				| 1.8.3			| https://github.com/tycho/cpuid/tags
 | system/data/urxvt-terminfo		| 9.32			| http://dist.schmorp.de/rxvt-unicode/
 | system/library/dbus			| 1.16.6		| https://dbus.freedesktop.org/releases/dbus | Odd minor versions are dev/unstable
@@ -109,7 +109,7 @@
 | system/test/epolltest			| 20240808		| https://github.com/omniosorg/epoll-test-suite/releases
 | system/test/fio			| 3.43			| https://github.com/axboe/fio/tags
 | system/watch				| 4.0.8			| https://gitlab.com/api/v4/projects/procps-ng%2Fprocps/releases https://gitlab.com/procps-ng/procps/-/releases
-| terminal/screen			| 5.0.3			| https://ftp.gnu.org/gnu/screen/
+| terminal/screen			| 5.0.4			| https://ftp.gnu.org/gnu/screen/
 | terminal/tmux				| 3.8a			| https://github.com/tmux/tmux/releases http://tmux.github.io/
 | text/gawk				| 5.4.2			| https://ftp.gnu.org/gnu/gawk/
 | text/gnu-diffutils			| 3.12			| https://ftp.gnu.org/gnu/diffutils/
@@ -122,7 +122,7 @@
 | web/curl				| 8.24.0		| https://curl.haxx.se/download.html
 | web/wget				| 1.25.0		| https://ftp.gnu.org/gnu/wget/
 | web/wget2				| 2.3.0			| https://ftp.gnu.org/gnu/wget/
-| library/glib2				| 2.90.2		| https://download.gnome.org/sources/glib/cache.json https://download.gnome.org/sources/glib/ | Odd minor versions are dev/unstable
+| library/glib2				| 2.90.3		| https://download.gnome.org/sources/glib/cache.json https://download.gnome.org/sources/glib/ | Odd minor versions are dev/unstable
 | developer/gnu-binutils		| 2.47		| https://ftp.gnu.org/gnu/binutils
 | media/xorriso				| 1.5.8.pl02		| https://www.gnu.org/software/xorriso/
 | system/virtualization/open-vm-tools	| 13.1.10		| https://github.com/vmware/open-vm-tools/releases https://docs.vmware.com/en/VMware-Tools/
@@ -138,8 +138,8 @@
 | library/python-3/jsonrpclib-315	| 1.2.1			| https://github.com/tcalmant/jsonrpclib/releases
 | library/python-3/jsonschema-315	| 4.26.0		| https://pypi.org/rss/project/jsonschema/releases.xml
 | library/python-3/jsonschema-specifications-315| 2025.9.1	| https://pypi.org/rss/project/jsonschema-specifications/releases.xml
-| library/python-3/maturin-315		| 1.16.0		| https://pypi.org/rss/project/maturin/releases.xml
-| library/python-3/meson-315		| 1.12.1		| https://github.com/mesonbuild/meson/releases https://mesonbuild.com/
+| library/python-3/maturin-315		| 1.17.0		| https://pypi.org/rss/project/maturin/releases.xml
+| library/python-3/meson-315		| 1.13.1		| https://github.com/mesonbuild/meson/releases https://mesonbuild.com/
 | library/python-3/packaging-315	| 26.4			| https://pypi.org/rss/project/packaging/releases.xml
 | library/python-3/pip-315		| 26.3.1			| https://pypi.org/rss/project/pip/releases.xml
 | library/python-3/pycodestyle-315	| 2.15.0		| https://pypi.org/rss/project/pycodestyle/releases.xml
