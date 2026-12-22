@@ -32,7 +32,7 @@ glib:gio / cancellable                                                 OK   9 su
 glib:gio / contenttype                                                 OK   3 subtests passed
 glib:gio / contexts                                                    OK   5 subtests passed
 glib:gio / converter                                                   OK   1 subtests passed
-glib:gio / converter-stream                                            ERROR   killed by signal 11 SIGSEGV
+glib:gio / converter-stream                                            ERROR   killed by signal 6 SIGABRT
 glib:gio / credentials                                                 OK   1 subtests passed
 glib:gio / data-input-stream                                           OK   10 subtests passed
 glib:gio / data-output-stream                                          OK   7 subtests passed
@@ -198,7 +198,7 @@ glib:glib+core / rec-mutex                                             OK   29 s
 glib:glib+core / refcount                                              OK   4 subtests passed
 glib:glib+core / refcount-macro                                        OK   4 subtests passed
 glib:glib+core / refstring                                             OK   6 subtests passed
-glib:glib+core / regex                                                 OK   848 subtests passed
+glib:glib+core / regex                                                 ERROR   killed by signal 6 SIGABRT
 glib:glib+core / relation                                              OK   1 subtests passed
 glib:glib+core / rwlock                                                OK   8 subtests passed
 glib:glib+core / scannerapi                                            OK   4 subtests passed
@@ -254,7 +254,7 @@ glib:glib+core+cpp / cxx-17                                            OK   22 s
 glib:glib+core+cpp / cxx-20                                            OK   22 subtests passed
 glib:glib+core+cpp / cxx-2b                                            OK   21 subtests passed
 glib:glib+core+cpp / cxx-98                                            OK   22 subtests passed
-glib:glib+core+no-valgrind / assert-msg-test.py                        ERROR   exit status 1
+glib:glib+core+no-valgrind / assert-msg-test.py                        OK   2 subtests passed
 glib:glib+core+no-valgrind / messages-low-memory.py                    OK   1 subtests passed
 glib:glib+core+no-valgrind+pkg-config / glib-2.0-pkg-config            OK
 glib:glib+core+slow / 1bit-emufutex                                    OK   2 subtests passed
@@ -352,11 +352,11 @@ Summary of Failures:
 
 glib:glib+core / convert                                               ERROR   killed by signal 6 SIGABRT
 glib:glib+core / mapping                                               ERROR   killed by signal 16 SIGUSR1
+glib:glib+core / regex                                                 ERROR   killed by signal 6 SIGABRT
 glib:glib+core / string                                                ERROR   killed by signal 6 SIGABRT
 glib:glib+core / unicode-encoding                                      ERROR   killed by signal 6 SIGABRT
 glib:glib+core / gutils-user-database                                  ERROR   killed by signal 5 SIGTRAP
-glib:glib+core+no-valgrind / assert-msg-test.py                        ERROR   exit status 1
-glib:gio / converter-stream                                            ERROR   killed by signal 11 SIGSEGV
+glib:gio / converter-stream                                            ERROR   killed by signal 6 SIGABRT
 glib:gio / appmonitor                                                  ERROR   killed by signal 6 SIGABRT
 glib:gio / unix-mounts                                                 ERROR   killed by signal 6 SIGABRT
 glib:gio / gsettings                                                   ERROR   killed by signal 5 SIGTRAP
