@@ -6,9 +6,9 @@ Subject: [PATCH 27/34] Set default sshd options based on /etc/default/login
 diff -wpruN --no-dereference '--exclude=*.orig' a~/pathnames.h a/pathnames.h
 --- a~/pathnames.h	1970-01-01 00:00:00
 +++ a/pathnames.h	1970-01-01 00:00:00
-@@ -41,6 +41,7 @@
- #define _PATH_HOST_ED25519_KEY_FILE	SSHDIR "/ssh_host_ed25519_key"
+@@ -42,6 +42,7 @@
  #define _PATH_HOST_MLDSA44_ED25519_KEY_FILE SSHDIR "/ssh_host_mldsa44_ed25519_key"
+ #define _PATH_HOST_MLDSA87_P384_KEY_FILE SSHDIR "/ssh_host_mldsa87_p384_key"
  #define _PATH_DH_MODULI			SSHDIR "/moduli"
 +#define _PATH_DEFAULT_LOGIN		ETCDIR "/default/login"
  
@@ -90,7 +90,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/servconf.c a/servconf.c
  static void
  assemble_algorithms(ServerOptions *o)
  {
-@@ -1274,6 +1333,8 @@ process_server_config_line_depth(ServerO
+@@ -1300,6 +1359,8 @@ process_server_config_line_depth(ServerO
  		break;
  #endif
  
@@ -102,7 +102,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/servconf.c a/servconf.c
 diff -wpruN --no-dereference '--exclude=*.orig' a~/sshd_config.5 a/sshd_config.5
 --- a~/sshd_config.5	1970-01-01 00:00:00
 +++ a/sshd_config.5	1970-01-01 00:00:00
-@@ -1411,7 +1411,14 @@ Specifies the maximum number of authenti
+@@ -1446,7 +1446,14 @@ Specifies the maximum number of authenti
  connection.
  Once the number of failures reaches half this value,
  additional failures are logged.
@@ -118,7 +118,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/sshd_config.5 a/sshd_config.5
  .It Cm MaxSessions
  Specifies the maximum number of open shell, login or subsystem (e.g. sftp)
  sessions permitted per network connection.
-@@ -1486,7 +1493,14 @@ The default is
+@@ -1521,7 +1528,14 @@ The default is
  When password authentication is allowed, it specifies whether the
  server allows login to accounts with empty password strings.
  The default is

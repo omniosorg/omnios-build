@@ -1,7 +1,7 @@
 diff -wpruN --no-dereference '--exclude=*.orig' a~/regress/cfgparse.sh a/regress/cfgparse.sh
 --- a~/regress/cfgparse.sh	1970-01-01 00:00:00
 +++ a/regress/cfgparse.sh	1970-01-01 00:00:00
-@@ -86,3 +86,4 @@ EOD
+@@ -121,3 +121,4 @@ $SUDO ${SSHD} -tq -f $OBJ/sshd_config.1
  
  # cleanup
  rm -f $OBJ/sshd_config.[012]

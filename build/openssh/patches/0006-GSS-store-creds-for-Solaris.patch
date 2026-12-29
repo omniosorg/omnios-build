@@ -6,10 +6,10 @@ Subject: [PATCH 06/34] GSS store creds for illumos
 diff -wpruN --no-dereference '--exclude=*.orig' a~/configure.ac a/configure.ac
 --- a~/configure.ac	1970-01-01 00:00:00
 +++ a/configure.ac	1970-01-01 00:00:00
-@@ -1272,6 +1272,9 @@ if (setsockopt(s, IPPROTO_IP, IP_TOS, &o
+@@ -1292,6 +1292,9 @@ if (setsockopt(s, IPPROTO_IP, IP_TOS, &o
+ 		fi
  		],
  	)
- 	TEST_SHELL=$SHELL	# let configure find us a capable shell
 +	AC_DEFINE([USE_GSS_STORE_CRED], [1], [Use the illumos-style GSS cred store])
 +	AC_DEFINE([GSSAPI_STORECREDS_NEEDS_RUID], [1], [GSSAPI storecreds needs ruid])
 +	AC_DEFINE([HAVE_PAM_AUSER], [1], [pam_auser])
@@ -19,7 +19,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/configure.ac a/configure.ac
 diff -wpruN --no-dereference '--exclude=*.orig' a~/gss-serv-krb5.c a/gss-serv-krb5.c
 --- a~/gss-serv-krb5.c	1970-01-01 00:00:00
 +++ a/gss-serv-krb5.c	1970-01-01 00:00:00
-@@ -109,7 +109,7 @@ ssh_gssapi_krb5_userok(ssh_gssapi_client
+@@ -155,7 +155,7 @@ ssh_gssapi_krb5_userok(ssh_gssapi_client
  	return retval;
  }
  
@@ -28,7 +28,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/gss-serv-krb5.c a/gss-serv-kr
  /* This writes out any forwarded credentials from the structure populated
   * during userauth. Called after we have setuid to the user */
  
-@@ -195,6 +195,7 @@ ssh_gssapi_krb5_storecreds(ssh_gssapi_cl
+@@ -241,6 +241,7 @@ ssh_gssapi_krb5_storecreds(ssh_gssapi_cl
  
  	return;
  }
@@ -36,7 +36,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/gss-serv-krb5.c a/gss-serv-kr
  
  ssh_gssapi_mech gssapi_kerberos_mech = {
  	"toWM5Slw5Ew8Mqkay+al2g==",
-@@ -203,7 +204,11 @@ ssh_gssapi_mech gssapi_kerberos_mech = {
+@@ -249,7 +250,11 @@ ssh_gssapi_mech gssapi_kerberos_mech = {
  	NULL,
  	&ssh_gssapi_krb5_userok,
  	NULL,
@@ -59,7 +59,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/gss-serv.c a/gss-serv.c
  
  #include "ssh-gss.h"
  
-@@ -322,18 +323,26 @@ ssh_gssapi_getclient(Gssctxt *ctx, ssh_g
+@@ -325,18 +326,26 @@ ssh_gssapi_getclient(Gssctxt *ctx, ssh_g
  void
  ssh_gssapi_cleanup_creds(void)
  {
@@ -86,7 +86,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/gss-serv.c a/gss-serv.c
  	if (!gssapi_client.userok) {
  		debug_f("GSSAPI client was not authorized, doing nothing");
  		return;
-@@ -344,10 +353,48 @@ ssh_gssapi_storecreds(void)
+@@ -347,10 +356,48 @@ ssh_gssapi_storecreds(void)
  		return;
  	}
  
@@ -138,7 +138,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/gss-serv.c a/gss-serv.c
 diff -wpruN --no-dereference '--exclude=*.orig' a~/servconf.c a/servconf.c
 --- a~/servconf.c	1970-01-01 00:00:00
 +++ a/servconf.c	1970-01-01 00:00:00
-@@ -1492,9 +1492,11 @@ process_server_config_line_depth(ServerO
+@@ -1516,9 +1516,11 @@ process_server_config_line_depth(ServerO
  		intptr = &options->gss_authentication;
  		goto parse_flag;
  
@@ -150,7 +150,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/servconf.c a/servconf.c
  
  	case sGSSAPIDelegateCredentials:
  		intptr = &options->gss_deleg_creds;
-@@ -4352,7 +4354,9 @@ dump_config(ServerOptions *o)
+@@ -4400,7 +4402,9 @@ dump_config(ServerOptions *o)
  #endif
  #ifdef GSSAPI
  	dump_cfg_fmtint(sGSSAPIAuthentication, o->gss_authentication);
@@ -186,7 +186,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/servconf.h a/servconf.h
 diff -wpruN --no-dereference '--exclude=*.orig' a~/sshd-session.c a/sshd-session.c
 --- a~/sshd-session.c	1970-01-01 00:00:00
 +++ a/sshd-session.c	1970-01-01 00:00:00
-@@ -1259,9 +1259,23 @@ main(int ac, char **av)
+@@ -1302,9 +1302,23 @@ main(int ac, char **av)
  
  #ifdef GSSAPI
  	if (options.gss_authentication) {

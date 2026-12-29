@@ -18,10 +18,16 @@
 . ../../lib/build.sh
 
 PROG=openssh
-VER=10.6p2
+VER=10.7p2
 PKG=network/openssh
 SUMMARY="OpenSSH Client and utilities"
 DESC="OpenSSH Secure Shell protocol Client and associated Utilities"
+
+# There was a mistake in the release process for OpenSSH 10.7p1 in that it
+# identifies itself as 10.7p2. An identical archive was also published as
+# 10.7p2 but it still unpacks to a 10.7p1 directory. This can be removed on
+# the next update.
+set_builddir $PROG-10.7p1
 
 set_arch 64
 set_cstandard gnu17
@@ -44,6 +50,11 @@ CONFIGURE_OPTS="
     --disable-lastlog
     --with-privsep-user=daemon
     --with-solaris-projects
+"
+# This option is specific to clang. The error from gcc when configure probes for
+# it looks like a broken test to the framework.
+CONFIGURE_OPTS+="
+    ossh_cv_cflag__Wno_error_incompatible_pointer_types_discards_qualifiers=no
 "
 CONFIGURE_OPTS[amd64]+="
     --with-kerberos5=$PREFIX
