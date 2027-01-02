@@ -12,7 +12,7 @@ Subject: [PATCH 02/34] PAM Support
 diff -wpruN --no-dereference '--exclude=*.orig' a~/servconf.c a/servconf.c
 --- a~/servconf.c	1970-01-01 00:00:00
 +++ a/servconf.c	1970-01-01 00:00:00
-@@ -1208,8 +1208,16 @@ process_server_config_line_depth(ServerO
+@@ -1232,8 +1232,16 @@ process_server_config_line_depth(ServerO
  	/* Portable-specific options */
  #ifdef USE_PAM
  	case sUsePAM:
