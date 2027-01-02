@@ -1,0 +1,53 @@
+zsh security/279: heap overflow in casemodify() when changing the case of a
+character makes its multibyte encoding longer.
+https://github.com/zsh-users/zsh/commit/c6beb1427b6e
+https://github.com/zsh-users/zsh/commit/0cc7bf62ec32
+
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Src/hist.c a/Src/hist.c
+--- a~/Src/hist.c	1970-01-01 00:00:00
++++ a/Src/hist.c	1970-01-01 00:00:00
+@@ -2172,7 +2172,21 @@ remlpaths(char **junkptr, int count)
+ char *
+ casemodify(char *str, int how)
+ {
+-    char *str2 = zhalloc(2 * strlen(str) + 1);
++    /*
++     * In the worst case, each byte of input comprises a character which will
++     * be case-converted to a character whose multibyte encoding (1) is
++     * MB_CUR_MAX bytes long; and (2) consists entirely of bytes that need to
++     * be preceded by a Meta byte each (thus doubling the length of the
++     * result).
++     */
++    const size_t output_bytes_per_input_byte__worst_case =
++#ifdef MULTIBYTE_SUPPORT
++	2 * (isset(MULTIBYTE) ? MB_CUR_MAX : 1)
++#else
++	2
++#endif
++	;
++    char *str2 = zhalloc(output_bytes_per_input_byte__worst_case * strlen(str) + 1);
+     char *ptr2 = str2;
+     int nextupper = 1;
+ 
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Test/D07multibyte.ztst a/Test/D07multibyte.ztst
+--- a~/Test/D07multibyte.ztst	1970-01-01 00:00:00
++++ a/Test/D07multibyte.ztst	1970-01-01 00:00:00
+@@ -641,3 +641,18 @@ F:support character sets outside the por
+ 0:(workers/50150) zsh/stat with Unicode and metafication
+ >50150-Ą 0
+ >50150-é 0
++
++  (
++    # U+0265 is two bytes in UTF-8.  Where the C library has an upper
++    # case form for it, that is U+A78D: three bytes, two of which need
++    # metafying, so two and a half times as long internally.  Not every
++    # library has it, so check the length and not the result.
++    a=
++    repeat 64 a+=ɥ
++    b=${(U)a}
++    c=${a:u}
++    typeset -u d=$a
++    print ${#a} ${#b} ${#c} ${#d}
++  )
++0:changing case increases multi-byte length
++>64 64 64 64
