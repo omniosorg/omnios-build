@@ -11,7 +11,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/misc.c a/misc.c
  
  #include "screen.h"
  
-@@ -150,6 +153,26 @@ void Kill(pid_t pid, int sig)
+@@ -153,6 +156,26 @@ void Kill(pid_t pid, int sig)
  	(void)kill(pid, sig);
  }
  
@@ -38,7 +38,7 @@ diff -wpruN --no-dereference '--exclude=*.orig' a~/misc.c a/misc.c
  void closeallfiles(int except)
  {
  	struct pollfd pfd[1024];
-@@ -178,6 +201,8 @@ void closeallfiles(int except)
+@@ -181,6 +204,8 @@ void closeallfiles(int except)
  	}
  }
  

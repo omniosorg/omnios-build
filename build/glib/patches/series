@@ -9,3 +9,5 @@ test-credentials-clear-error.patch
 standards.patch
 sigstack.patch
 socket-address-sun.patch
+CVE-2026-140063.patch
+CVE-2026-86469.patch
