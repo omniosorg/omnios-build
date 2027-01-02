@@ -1,0 +1,58 @@
+zsh security/278: casemodify() elided the Meta byte for characters which were
+metafied but not modified when the MULTIBYTE option is off.
+https://github.com/zsh-users/zsh/commit/1ce9cbc47905
+
+diff -wpruN --no-dereference '--exclude=*.orig' a~/Src/hist.c a/Src/hist.c
+--- a~/Src/hist.c	1970-01-01 00:00:00
++++ a/Src/hist.c	1970-01-01 00:00:00
+@@ -2252,7 +2252,6 @@ casemodify(char *str, int how)
+ #endif
+ 	while (*str) {
+ 	    int c;
+-	    int mod = 0;
+ 	    if (*str == Meta) {
+ 		c = STOUC(str[1] ^ 32);
+ 		str += 2;
+@@ -2260,36 +2259,29 @@ casemodify(char *str, int how)
+ 		c = STOUC(*str++);
+ 	    switch (how) {
+ 	    case CASMOD_LOWER:
+-		if (isupper(c)) {
++		if (isupper(c))
+ 		    c = tolower(c);
+-		    mod = 1;
+-		}
+ 		break;
+ 
+ 	    case CASMOD_UPPER:
+-		if (islower(c)) {
++		if (islower(c))
+ 		    c = toupper(c);
+-		    mod = 1;
+-		}
+ 		break;
+ 
+ 	    case CASMOD_CAPS:
+ 	    default:		/* shuts up compiler */
+-		if (!ialnum(c))
++		if (!ialnum(c)) {
+ 		    nextupper = 1;
+-		else if (nextupper) {
+-		    if (islower(c)) {
++		} else if (nextupper) {
++		    if (islower(c))
+ 			c = toupper(c);
+-			mod = 1;
+-		    }
+ 		    nextupper = 0;
+ 		} else if (isupper(c)) {
+ 		    c = tolower(c);
+-		    mod = 1;
+ 		}
+ 		break;
+ 	    }
+-	    if (mod && imeta(c)) {
++	    if (imeta(c)) {
+ 		*ptr2++ = Meta;
+ 		*ptr2++ = c ^ 32;
+ 	    } else
