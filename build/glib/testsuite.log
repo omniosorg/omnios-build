@@ -181,7 +181,7 @@ glib+core - glib:io-channel                                            OK   4 su
 glib+core - glib:io-channel-basic                                      OK   1 subtests passed
 glib+core - glib:keyfile                                               OK   38 subtests passed
 glib+core - glib:list                                                  OK   20 subtests passed
-glib+core - glib:logging                                               OK   21 subtests passed
+glib+core - glib:logging                                               TIMEOUT   killed by signal 15 SIGTERM
 glib+core - glib:macros                                                OK   3 subtests passed
 glib+core - glib:mainloop                                              OK   49 subtests passed
 glib+core - glib:mappedfile                                            OK   7 subtests passed
@@ -285,8 +285,8 @@ glib+core+no-valgrind+pkg-config - glib:glib-2.0-pkg-config            OK
 glib+core+slow - glib:1bit-emufutex                                    OK   2 subtests passed
 glib+core+slow - glib:642026                                           OK   1 subtests passed
 glib+core+slow - glib:642026-ec                                        OK   1 subtests passed
-glib+core+slow - glib:gdatetime                                        OK   59 subtests passed
-glib+core+slow - glib:gvariant                                         OK   75 subtests passed
+glib+core+slow - glib:gdatetime                                        OK   60 subtests passed
+glib+core+slow - glib:gvariant                                         OK   76 subtests passed
 glib+core+slow - glib:sequence                                         OK   16 subtests passed
 glib+core+slow - glib:thread-pool-slow                                 OK   7 subtests passed
 gmodule - glib:max-version                                             OK   1 subtests passed
@@ -388,8 +388,10 @@ gio - glib:unix-mounts                                                 ERROR   k
 gio - glib:gsettings                                                   ERROR   killed by signal 6 SIGABRT
 gio - glib:appmonitor                                                  ERROR   killed by signal 6 SIGABRT
 gio+slow - glib:testfilemonitor                                        ERROR   killed by signal 6 SIGABRT
+glib+core - glib:logging                                               TIMEOUT   killed by signal 15 SIGTERM
 
-Ok:                355 
+Ok:                354 
 Fail:              11  
 Skipped:           10  
+Timeout:           1   
 
